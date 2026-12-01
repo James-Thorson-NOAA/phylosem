@@ -46,7 +46,7 @@
 #'        lengths (a.k.a. the Pagel-kappa term) using additional parameter \code{lnkappa}
 #' @param data_labels For each row of \code{data}, listing the corresponding name from
 #'        \code{tree$tip.label}.  Default pulls \code{data_labels} from \code{rownames(data)}
-#' @param within_tip Optional list containing output from \code{\link{beverton_holt}}, or other future options,
+#' @param within_tips Optional list containing output from \code{\link{beverton_holt}}, or other future options,
 #'        representing experimental measurements that are used to estimate trait-cLUWA.
 #'        Default \code{within_tip=NULL} ignores this input.
 #' @param control Output from \code{\link{phylosem_control}}, used to define user

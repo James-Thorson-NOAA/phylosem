@@ -74,12 +74,12 @@ The default \code{estimate_xbar = NULL} estimates the mean for every column with
 that is not \code{NA} (i.e., does *not* estimate the mean for latent variables).
 If you want to have no \code{xbar} parameters, use \code{estimate_xbar = vector()}.}
 
-\item{control}{Output from \code{\link{phylosem_control}}, used to define user
-settings, and see documentation for that function for details.}
-
-\item{within_tip}{Optional list containing output from \code{\link{beverton_holt}}, or other future options,
+\item{within_tips}{Optional list containing output from \code{\link{beverton_holt}}, or other future options,
 representing experimental measurements that are used to estimate trait-cLUWA.
 Default \code{within_tip=NULL} ignores this input.}
+
+\item{control}{Output from \code{\link{phylosem_control}}, used to define user
+settings, and see documentation for that function for details.}
 }
 \value{
 An object (list) of class `phylosem`. Elements include:
