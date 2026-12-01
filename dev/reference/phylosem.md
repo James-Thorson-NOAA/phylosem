@@ -107,20 +107,20 @@ phylosem(
   If you want to have no `xbar` parameters, use
   `estimate_xbar = vector()`.
 
-- control:
-
-  Output from
-  [`phylosem_control`](https://james-thorson-noaa.github.io/phylosem/dev/reference/phylosem_control.md),
-  used to define user settings, and see documentation for that function
-  for details.
-
-- within_tip:
+- within_tips:
 
   Optional list containing output from
   [`beverton_holt`](https://james-thorson-noaa.github.io/phylosem/dev/reference/beverton_holt.md),
   or other future options, representing experimental measurements that
   are used to estimate trait-cLUWA. Default `within_tip=NULL` ignores
   this input.
+
+- control:
+
+  Output from
+  [`phylosem_control`](https://james-thorson-noaa.github.io/phylosem/dev/reference/phylosem_control.md),
+  used to define user settings, and see documentation for that function
+  for details.
 
 ## Value
 
