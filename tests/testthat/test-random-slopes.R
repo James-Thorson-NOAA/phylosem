@@ -17,7 +17,7 @@ test_that("phylosem Poisson-PCGLMM is working ", {
   y = 1 + w * x + rTraitCont( tree, sigma = 0.5, alpha = 1, model = "BM")
   z = rTraitCont( tree, sigma = 0.5, alpha = 1, model = "BM")
 
-  data = data.frame( x = x, y = y, w = NA, z = z)
+  data = data.frame( x = x, y = y, w = NA_real_, z = z)
 
   # Estimate random slope, but with extra mapping as well
   sem = "

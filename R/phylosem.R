@@ -267,7 +267,8 @@ function( sem,
   assertLogical( estimate_ou, len = 1 )
   assertLogical( estimate_lambda, len = 1 )
   assertLogical( estimate_kappa, len = 1 )
-  assertCharacter( estimate_xbar, min.len = 0, max.len = ncol(data), value = colnames(data) )
+  assertCharacter( estimate_xbar, min.len = 0, max.len = ncol(data) )
+  assertSubset(estimate_xbar, choices = colnames(data))
 
   # Check within_tips
   if(is.null(within_tips)) within_tips = list()
