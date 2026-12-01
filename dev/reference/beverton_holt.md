@@ -2,19 +2,18 @@
 
 Provide observed stock biomass and recruitment time-series data, as well
 as unfished spawning potential ratio and adult natural mortality rate,
-to allow estimating maximum annual spawners per spawner (MASPS), which
-can then be converted to steepness.
+to allow estimating recruitment density dependence.
 
 ## Usage
 
 ``` r
 beverton_holt(
-  species,
-  recruits,
-  spawners,
-  unfished_spawners_per_recruit,
-  natural_mortality,
-  variation_in_compensation = FALSE,
+  taxon,
+  data,
+  R_column = "R",
+  S_column = "S",
+  SPRF0_column = "SPRF0",
+  M_column = "M",
   form = c("MLER", "MAER"),
   SD_logb = NA
 )
@@ -22,35 +21,33 @@ beverton_holt(
 
 ## Arguments
 
-- species:
+- taxon:
 
-  taxon label for each stock, matching `tree$tip.label` in the
-  phylogenetic tree that will be used for analysis, where
-  `names(species)` identifies the stock
+  character string with taxonomy label matching tree
 
-- recruits:
+- data:
 
-  Recruitment values for multiple stocks in a single named vector, with
-  `names(recruits)` identifying the stock
+  data frame of data for fitting the stock-recruit curve including
 
-- spawners:
+- R_column:
 
-  Spawning size (biomass or numbers) for multiple stocks in a named
-  vector, where `spawners[1]` corresponds to the spawners that results
-  in `recruits[1]`
+  character matching a column of `data`, providing recruitment values
 
-- unfished_spawners_per_recruit:
+- S_column:
 
-  SPR0 with units matching `recruits` and `spawners` for each stock,
-  where `names(unfished_spawners_per_recruit)` identifies the stock
+  character matching a column of `data`, providing spawning output
+  values
 
-- natural_mortality:
+- SPRF0_column:
 
-  annual adult natural mortality rate for each stock
+  character matching a column of `data`, providing spawners per recruit
+  without fishing with units matching `recruits` and `spawners`
+  (typically constant for all rows)
 
-- variation_in_compensation:
+- M_column:
 
-  whether phi varies among populations within tips
+  character matching a column of `data`, providing annual adult natural
+  mortality rate (typically constant for all rows)
 
 - form:
 

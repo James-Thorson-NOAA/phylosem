@@ -17,7 +17,8 @@ phylosem_control(
   quiet = FALSE,
   run_model = TRUE,
   getJointPrecision = FALSE,
-  profile = c()
+  profile = c(),
+  tmb_inputs = NULL
 )
 ```
 
@@ -75,6 +76,11 @@ phylosem_control(
 
   Parameters to profile out of the likelihood (this subset will be
   appended to random with Laplace approximation disabled).
+
+- tmb_inputs:
+
+  optional tagged list that overrides the default constructor for TMB
+  inputs (use at your own risk)
 
 ## Value
 

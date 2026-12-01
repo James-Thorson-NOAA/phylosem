@@ -62,7 +62,8 @@ the format of this input is likely to change more rapidly than that of
 <span>  quiet <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  run_model <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  getJointPrecision <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  profile <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span></span>
+<span>  profile <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span>,</span>
+<span>  tmb_inputs <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -116,6 +117,11 @@ to <code><a href="https://rdrr.io/pkg/TMB/man/sdreport.html" class="external-lin
 <dt id="arg-profile">profile<a class="anchor" aria-label="anchor" href="#arg-profile"></a></dt>
 <dd><p>Parameters to profile out of the likelihood (this subset will be
 appended to random with Laplace approximation disabled).</p></dd>
+
+
+<dt id="arg-tmb-inputs">tmb_inputs<a class="anchor" aria-label="anchor" href="#arg-tmb-inputs"></a></dt>
+<dd><p>optional tagged list that overrides the default constructor
+for TMB inputs (use at your own risk)</p></dd>
 
 </dl></div>
     <div class="section level2">

@@ -15,9 +15,8 @@ phylosem(
   estimate_lambda = FALSE,
   estimate_kappa = FALSE,
   data_labels = rownames(data),
-  tmb_inputs = NULL,
   estimate_xbar = NULL,
-  experiments = NULL,
+  within_tips = NULL,
   control = phylosem_control()
 )
 ```
@@ -98,11 +97,6 @@ phylosem(
   For each row of `data`, listing the corresponding name from
   `tree$tip.label`. Default pulls `data_labels` from `rownames(data)`
 
-- tmb_inputs:
-
-  optional tagged list that overrides the default constructor for TMB
-  inputs (use at your own risk)
-
 - estimate_xbar:
 
   character-vector listing columns of `data` for which to estimate the
@@ -113,20 +107,20 @@ phylosem(
   If you want to have no `xbar` parameters, use
   `estimate_xbar = vector()`.
 
-- experiments:
-
-  Optional output from
-  [`beverton_holt`](https://james-thorson-noaa.github.io/phylosem/dev/reference/beverton_holt.md),
-  or other future options, representing experimental measurements that
-  are used to estimate traits. Default `experiments=NULL` ignores this
-  input.
-
 - control:
 
   Output from
   [`phylosem_control`](https://james-thorson-noaa.github.io/phylosem/dev/reference/phylosem_control.md),
   used to define user settings, and see documentation for that function
   for details.
+
+- within_tip:
+
+  Optional list containing output from
+  [`beverton_holt`](https://james-thorson-noaa.github.io/phylosem/dev/reference/beverton_holt.md),
+  or other future options, representing experimental measurements that
+  are used to estimate trait-cLUWA. Default `within_tip=NULL` ignores
+  this input.
 
 ## Value
 

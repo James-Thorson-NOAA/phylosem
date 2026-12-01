@@ -56,9 +56,8 @@
 <span>  estimate_lambda <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  estimate_kappa <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  data_labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span>,</span>
-<span>  tmb_inputs <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  estimate_xbar <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  experiments <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  within_tips <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  control <span class="op">=</span> <span class="fu"><a href="phylosem_control.html">phylosem_control</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -133,11 +132,6 @@ lengths (a.k.a. the Pagel-kappa term) using additional parameter <code>lnkappa</
 <code>tree$tip.label</code>.  Default pulls <code>data_labels</code> from <code>rownames(data)</code></p></dd>
 
 
-<dt id="arg-tmb-inputs">tmb_inputs<a class="anchor" aria-label="anchor" href="#arg-tmb-inputs"></a></dt>
-<dd><p>optional tagged list that overrides the default constructor
-for TMB inputs (use at your own risk)</p></dd>
-
-
 <dt id="arg-estimate-xbar">estimate_xbar<a class="anchor" aria-label="anchor" href="#arg-estimate-xbar"></a></dt>
 <dd><p>character-vector listing columns of <code>data</code> for which to estimate the mean,
 which is subtracted off of <code>data</code> prior to evaluating relationships among traits.
@@ -146,15 +140,15 @@ that is not <code>NA</code> (i.e., does *not* estimate the mean for latent varia
 If you want to have no <code>xbar</code> parameters, use <code>estimate_xbar = vector()</code>.</p></dd>
 
 
-<dt id="arg-experiments">experiments<a class="anchor" aria-label="anchor" href="#arg-experiments"></a></dt>
-<dd><p>Optional output from <code><a href="beverton_holt.html">beverton_holt</a></code>, or other future options,
-representing experimental measurements that are used to estimate traits.
-Default <code>experiments=NULL</code> ignores this input.</p></dd>
-
-
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
 <dd><p>Output from <code><a href="phylosem_control.html">phylosem_control</a></code>, used to define user
 settings, and see documentation for that function for details.</p></dd>
+
+
+<dt id="arg-within-tip">within_tip<a class="anchor" aria-label="anchor" href="#arg-within-tip"></a></dt>
+<dd><p>Optional list containing output from <code><a href="beverton_holt.html">beverton_holt</a></code>, or other future options,
+representing experimental measurements that are used to estimate trait-cLUWA.
+Default <code>within_tip=NULL</code> ignores this input.</p></dd>
 
 </dl></div>
     <div class="section level2">
