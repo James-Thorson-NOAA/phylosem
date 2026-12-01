@@ -45,6 +45,10 @@ importFrom(ape,
 )
 importFrom(checkmate,
   assertCharacter,
+  assertClass,
+  assertDataFrame,
+  assertList,
+  assertLogical,
   assertNumeric,
   assertSubset,
   assert_class

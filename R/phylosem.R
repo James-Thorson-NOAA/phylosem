@@ -46,11 +46,9 @@
 #'        lengths (a.k.a. the Pagel-kappa term) using additional parameter \code{lnkappa}
 #' @param data_labels For each row of \code{data}, listing the corresponding name from
 #'        \code{tree$tip.label}.  Default pulls \code{data_labels} from \code{rownames(data)}
-#' @param tmb_inputs optional tagged list that overrides the default constructor
-#'        for TMB inputs (use at your own risk)
-#' @param experiments Optional output from \code{\link{beverton_holt}}, or other future options,
-#'        representing experimental measurements that are used to estimate traits.
-#'        Default \code{experiments=NULL} ignores this input.
+#' @param within_tip Optional list containing output from \code{\link{beverton_holt}}, or other future options,
+#'        representing experimental measurements that are used to estimate trait-cLUWA.
+#'        Default \code{within_tip=NULL} ignores this input.
 #' @param control Output from \code{\link{phylosem_control}}, used to define user
 #'        settings, and see documentation for that function for details.
 #'
@@ -72,6 +70,7 @@
 #' @importFrom stats AIC na.omit nlminb optimHess plogis pnorm rnorm
 #' @importFrom stats rpois gaussian poisson binomial Gamma coef dnorm pchisq
 #' @importFrom checkmate assertNumeric assertCharacter assertSubset assert_class
+#' @importFrom checkmate assertDataFrame assertList assertLogical assertClass
 #' @importFrom ape Ntip node.depth.edgelength rtree reorder.phylo rTraitCont
 #' @importFrom TMB compile dynlib MakeADFun sdreport
 #' @importFrom methods is
@@ -195,9 +194,8 @@ function( sem,
           estimate_lambda = FALSE,
           estimate_kappa = FALSE,
           data_labels = rownames(data),
-          tmb_inputs = NULL,
           estimate_xbar = NULL,
-          experiments = NULL,
+          within_tips = NULL,
           control = phylosem_control() ){
 
   # MOVING TO SUGGESTS
@@ -262,20 +260,34 @@ function( sem,
   #if( measurement_error==TRUE & estimate_lambda==TRUE ){
   #  stop("measurement errors using `measurement_error=TRUE` are confounded with `estimate_lambda=TRUE`")
   #}
-  # General error checks
-  if( is.null(experiments) ){
-    experiments = list( type = "none" )
-  }else if( experiments$type == "BH" ){
+  assertDataFrame( data, types = "numeric" )
+  assertClass( tree, classes = "phylo" )
+  assertClass( control, classes = "phylosem_control" )
+  assertList( family, types = "family" )
+  assertLogical( estimate_ou, len = 1 )
+  assertLogical( estimate_lambda, len = 1 )
+  assertLogical( estimate_kappa, len = 1 )
+  assertCharacter( estimate_xbar, min.len = 0, max.len = ncol(data), value = colnames(data) )
+
+  # Check within_tips
+  if(is.null(within_tips)) within_tips = list()
+  assertList( within_tips, types = "phylosem_within_tips" )
+  n_p = length(within_tips)
+  type_p = sapply( within_tips, FUN = function(x) x$type )
+  if( any(type_p == "BH") ){
     if( isFALSE( "phi" %in% colnames(data)) ){
-      stop("`data` must include `phi` if experiments$type = `BH`")
+      stop("`data` must include `phi` if any `within_tips` has type = `BH`")
     }
   }
-
-  if( isFALSE(is(control, "phylosem_control")) ) stop("`control` must be made by `phylosem_control()`")
-
-  if( isFALSE(is(tree, "phylo")) ){
-    stop("Check `tree` input")
+  if( any(type_p != "BH") ){
+    stop("within_tips is currently implemented only for type = `BH`")
   }
+
+  #if( isFALSE(is(control, "phylosem_control")) ) stop("`control` must be made by `phylosem_control()`")
+
+  #if( isFALSE(is(tree, "phylo")) ){
+  #  stop("Check `tree` input")
+  #}
   if( !("edge.length" %in% names(tree)) ){
     stop("`tree` must include `edge.length` slot")
   }
@@ -341,6 +353,22 @@ function( sem,
     }
   }
 
+  # Parse within_tips ... currently assumes only BH within_tips
+  if( n_p > 0 ){
+    bh_list = lapply(
+      seq_along(within_tips),
+      FUN = function(i){
+        cbind(
+          v = match( within_tips[[i]]$data$taxon, c(tree$tip.label,tree$node.label) ),
+          experiment = i,
+          form = ifelse( within_tips[[i]]$form == "MLER", 1, 2 ),
+          within_tips[[i]]$data[,c("R","S","SPRF0","M")] )
+      }
+    )
+    bh_data = do.call( rbind, bh_list )
+    options_pz = cbind( SD_logb = sapply(within_tips, FUN = function(x) x$SD_logb) )
+  }
+
   # distribution/link
   build_distributions <-
   function( variables ){
@@ -399,7 +427,7 @@ function( sem,
   if( any(is.na(distributions$familycode_j)) ) stop("Check `family`")
 
   #
-  if( is.null(tmb_inputs) ){
+  if( is.null(control$tmb_inputs) ){
     # Build data
     data_list = list(
       n_tip = n_tip,
@@ -417,8 +445,7 @@ function( sem,
       familycode_j = distributions$family_code,
       linkcode_j = distributions$link_code,
       sigmastart_j = distributions$sigmastart_j,
-      group_j = distributions$group,
-      experiments_type = experiments$type
+      group_j = distributions$group
     )
 
     # Build parameters
@@ -475,48 +502,48 @@ function( sem,
     # Build random
     random = c("x_vj")
 
-    if( experiments$type == "BH" ){
-      population_data = experiments$population_data
-      time_data = experiments$time_data
+    if( n_p > 0 ){
+      #population_data = within_tips$population_data
+      #time_data = within_tips$time_data
 
       # match populations to tree
-      population_data$v_p = match( population_data[,'species'], c(tree$tip.label,tree$node.label) )
-      population_data = na.omit(population_data)
-      n_p = length(unique(population_data[,'population']))
+      #population_data$v_p = match( population_data[,'species'], c(tree$tip.label,tree$node.label) )
+      #population_data = na.omit(population_data)
+      #n_p = length(unique(population_data[,'population']))
 
       # match time-series to population
-      time_data$p_k = match( time_data[,'population'], population_data[,'population'] )
-      time_data = na.omit(time_data)
+      #time_data$p_k = match( time_data[,'population'], population_data[,'population'] )
+      #time_data = na.omit(time_data)
 
       # Augment data
       data_list = c(
         data_list,
         list(
           j_phi = which( colnames(data) == "phi" ),
-          v_p = population_data$v_p,
-          p_k = time_data$p_k,
-          W_kz = as.matrix(time_data[,c('R','S')]),
-          U_pz = log(as.matrix(population_data[,c('SPR0','M')])),
-          variation_in_compensation = experiments$variation_in_compensation,
-          form = experiments$form,
-          SD_logb = experiments$SD_logb
+          v_k = bh_data$v,
+          p_k = bh_data$experiment,
+          form_k = bh_data$form,
+          W_kz = as.matrix(bh_data[,c('R','S','SPRF0','M')]),
+          #variation_in_compensation = within_tips$variation_in_compensation,
+          options_pz = options_pz
         )
       )
 
       # Augment parameters
-      parameters_list = c(
-        parameters_list,
-        list(
-          logsigmaR_p = rep(0, n_p),
-          logb_p = rep(0, n_p)
-        )
-      )
-      if( isTRUE(experiments$variation_in_compensation) ){
-        parameters_list$phi_p = rep(0, n_p)
-        parameters_list$logsigmaphi = 0
-        random = c(random, "phi_p")
-      }
+      logsigmaR_p = rep(0, n_p)
+      logb_p = rep(0, n_p)
+
+      #if( isTRUE(within_tips$variation_in_compensation) ){
+      #  parameters_list$phi_p = rep(0, n_p)
+      #  parameters_list$logsigmaphi = 0
+      #  random = c(random, "phi_p")
+      #}
+    }else{
+      logsigmaR_p = numeric(0)
+      logb_p = numeric(0)
     }
+    parameters_list$logsigmaR_p = logsigmaR_p
+    parameters_list$logb_p = logb_p
 
     # Bundle
     tmb_inputs = list(
@@ -526,6 +553,7 @@ function( sem,
       random = random
     )
   }else{
+    tmb_inputs = control$tmb_inputs
     if(!all(c() %in% names(tmb_inputs)) ){
       stop("Check contents of `tmb_inputs`")
     }
@@ -546,7 +574,7 @@ function( sem,
   if(control$quiet==FALSE) list_parameters(obj)
   results = list(
     data = data,
-    experiments = experiments,
+    within_tips = within_tips,
     data_labels = data_labels,
     SEM_model = SEM_model,
     obj = obj,
@@ -640,6 +668,8 @@ function( sem,
 #'        to \code{\link[TMB]{sdreport}}.
 #' @param profile Parameters to profile out of the likelihood (this subset will be
 #'        appended to random with Laplace approximation disabled).
+#' @param tmb_inputs optional tagged list that overrides the default constructor
+#'        for TMB inputs (use at your own risk)
 #'
 #' @return
 #' An S3 object of class "phylosem_control" that specifies detailed model settings,
@@ -656,7 +686,8 @@ function( nlminb_loops = 1,
           quiet = FALSE,
           run_model = TRUE,
           getJointPrecision = FALSE,
-          profile = c() ){
+          profile = c(),
+          tmb_inputs = NULL ){
 
   # Return
   structure( list(
@@ -669,7 +700,8 @@ function( nlminb_loops = 1,
     quiet = quiet,
     run_model = run_model,
     getJointPrecision = getJointPrecision,
-    profile = profile
+    profile = profile,
+    tmb_inputs = tmb_inputs
   ), class = "phylosem_control" )
 }
 

@@ -14,7 +14,8 @@ phylosem_control(
   quiet = FALSE,
   run_model = TRUE,
   getJointPrecision = FALSE,
-  profile = c()
+  profile = c(),
+  tmb_inputs = NULL
 )
 }
 \arguments{
@@ -45,6 +46,9 @@ to \code{\link[TMB]{sdreport}}.}
 
 \item{profile}{Parameters to profile out of the likelihood (this subset will be
 appended to random with Laplace approximation disabled).}
+
+\item{tmb_inputs}{optional tagged list that overrides the default constructor
+for TMB inputs (use at your own risk)}
 }
 \value{
 An S3 object of class "phylosem_control" that specifies detailed model settings,

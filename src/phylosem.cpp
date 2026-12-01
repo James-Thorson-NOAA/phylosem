@@ -131,7 +131,7 @@ Type objective_function<Type>::operator() ()
   DATA_IVECTOR( linkcode_j );
   DATA_IVECTOR( sigmastart_j );
   DATA_IVECTOR( group_j );
-  DATA_STRING( experiments_type );
+  //DATA_STRING( experiments_type );
 
   // Parameters
   PARAMETER_VECTOR( beta_z );
@@ -402,55 +402,62 @@ Type objective_function<Type>::operator() ()
   }}
   jnll += jnll_ig.sum();
 
-  if( experiments_type == "BH" ){
+  PARAMETER_VECTOR( logsigmaR_p );
+  PARAMETER_VECTOR( logb_p );
+  int n_p = logsigmaR_p.size();   // Number of populations
+  if( n_p > 0 ){
     // Extra data
     DATA_INTEGER( j_phi );  // R-index for column of phi
-    DATA_IVECTOR( v_p );    // R-index for vertex for each population
+    DATA_IVECTOR( v_k );    // R-index for vertex for each SR sample
     DATA_IVECTOR( p_k );    // R-index for population for each SR sample
-    DATA_MATRIX( W_kz ); // W_kz.col(0)=R;   W_kz.col(1)=S
-    DATA_MATRIX( U_pz ); // U_pz.col(0)=log_SPR0;   U_pz.col(1)=log_M
-    DATA_INTEGER( variation_in_compensation ); // 0: no variation.  1: yes variation
-    DATA_STRING( form ); // "MAER" (maximum annual excess replacement) or "MLER" (maximum lifetime excess replacement)
-    DATA_SCALAR( SD_logb );
+    DATA_MATRIX( W_kz ); // W_kz.col(0)=R;   W_kz.col(1)=S;   W_kz.col(2)=SPRF0;   W_kz.col(3)=M
+    //DATA_MATRIX( U_pz ); // U_pz.col(0)=log_SPR0;   U_pz.col(1)=log_M
+    //DATA_INTEGER( variation_in_compensation ); // 0: no variation.  1: yes variation
+    //DATA_STRING( form ); // "MAER" (maximum annual excess replacement) or "MLER" (maximum lifetime excess replacement)
+    DATA_IVECTOR( form_k ); // 1: MLER;   2: MAER
+    DATA_MATRIX( options_pz );  // options_pz(p,0) = SD_logb
     int n_k = W_kz.rows();   // Number of SR samples
-    int n_p = U_pz.rows();   // Number of populations
-
-    // Extra parameters
-    PARAMETER_VECTOR( logsigmaR_p );
-    PARAMETER_VECTOR( logb_p );
 
     // Denominator, to convert annual to lifetime if necessary
-    vector<Type> denom_p( n_p );
-    for( int p=0; p < n_p; p++ ){
-      if( form == "MAER" ){
-        denom_p(p) = 1.0 - exp(-1 * exp(U_pz(p,1)));
-      }else{
-        denom_p(p) = 1.0;
-      }
-    }
-
+    //vector<Type> denom_k( n_k );
+    //for( int k=0; k < n_k; k++ ){
+    //  if( form_k(k) == 2 ){
+    //    denom_k(k) = 1.0 - exp(-1.0 * W_kz(k,3));
+    //  }else{
+    //    denom_k(k) = 1.0;
+    //  }
+    //}
+    //
     // Stock-specific variation in maximum lifetime replacement rate
     // Using 1 + value to ensure MLRR > 1, matching FishLife v2 (i.e., Thorson 2020)
-    vector<Type> MLRR_p( n_p );
-    if( variation_in_compensation == 1 ){
-      PARAMETER_VECTOR( phi_p );   // Stock-specific variation in density dependence, log(MAER) or log(MLER)
-      PARAMETER( logsigmaphi );
-      for( int p=0; p < n_p; p++ ){
-        jnll -= dnorm( phi_p(p), x_vj( v_p(p)-1, j_phi-1 ), exp(logsigmaphi), true);
-        MLRR_p(p) = 1.0 + exp(phi_p(p)) / denom_p(p);
-      }
-    }else{
-      for( int p=0; p < n_p; p++ ){
-        MLRR_p(p) = 1.0 + exp(x_vj( v_p(p)-1, j_phi-1 )) / denom_p(p);
-      }
-    }
+    //vector<Type> MLRR_p( n_p );
+    //if( variation_in_compensation == 1 ){
+    //  PARAMETER_VECTOR( phi_p );   // Stock-specific variation in density dependence, log(MAER) or log(MLER)
+    //  PARAMETER( logsigmaphi );
+    //  for( int p=0; p < n_p; p++ ){
+    //    jnll -= dnorm( phi_p(p), x_vj( v_p(p)-1, j_phi-1 ), exp(logsigmaphi), true);
+    //    MLRR_p(p) = 1.0 + exp(phi_p(p)) / denom_p(p);
+    //  }
+    //}else{
+    //  for( int p=0; p < n_p; p++ ){
+    //    MLRR_p(p) = 1.0 + exp(x_vj( v_p(p)-1, j_phi-1 )) / denom_p(p);
+    //  }
+    //}
 
     // convert to slope at the origin and steepness
-    vector<Type> loga_p( n_p );
-    vector<Type> h_p( n_p );
-    for( int p=0; p < n_p; p++ ){
-      loga_p(p) = log(MLRR_p(p)) - U_pz(p,0);
-      h_p(p) = MLRR_p(p) / (4.0 + MLRR_p(p));
+    vector<Type> MLRR_k( n_k );
+    vector<Type> loga_k( n_k );
+    vector<Type> h_k( n_k );
+    Type exp_phi;
+    for( int k=0; k < n_k; k++ ){
+      exp_phi = exp(x_vj( v_k(k)-1, j_phi-1 ));
+      if( form_k(k) == 1 ){
+        MLRR_k(k) = 1.0 + exp_phi;
+      }else{
+        MLRR_k(k) = 1.0 + exp_phi / (1.0 - exp(-1.0 * W_kz(k,3)));
+      }
+      loga_k(k) = log( MLRR_k(k) / W_kz(k,2) );
+      h_k(k) = MLRR_k(k) / (4.0 + MLRR_k(k));
     }
 
     vector<Type> jnll_k( n_k );
@@ -459,44 +466,48 @@ Type objective_function<Type>::operator() ()
     vector<Type> sigmaR_p = exp(logsigmaR_p);
     vector<Type> b_p = exp(logb_p);
     for( int k=0; k < n_k; k++ ){
-      logmu_k(k) = loga_p(p_k(k)-1) + log( W_kz(k,1) / (1.0 + W_kz(k,1) / b_p(p_k(k)-1) ) );
+      logmu_k(k) = loga_k(k) + log( W_kz(k,1) / (1.0 + W_kz(k,1) / b_p(p_k(k)-1) ) );
       jnll_k(k) -= dnorm( log(W_kz(k,0)), logmu_k(k), sigmaR_p(p_k(k)-1), true );
     }
     jnll += jnll_k.sum();
     // Include dnorm(logb, 0, 10) penalty to match Thorson 2020
-    if( R_FINITE(asDouble(SD_logb)) ){
-      jnll -= sum( dnorm(logb_p, 0.0, SD_logb, true) );
+    for( int p=0; p < n_p; p++ ){
+      if( R_FINITE(asDouble(options_pz(p,0))) ){
+        if( options_pz(p,0) > 0.0 ){
+          jnll -= dnorm( logb_p(p), Type(0.0), options_pz(p,0), true);
+        }
+      }
     }
     REPORT( logmu_k );
-    REPORT( MLRR_p );
-    REPORT( h_p );
+    REPORT( MLRR_k );
+    REPORT( h_k );
     REPORT( jnll_k );
 
     // Calculate CV in logmu_k by population
-    vector<Type> sum_logmu_p(n_p);
-    vector<Type> num_logmu_p(n_p);
-    vector<Type> var_logmu_p(n_p);
-    sum_logmu_p.setZero();
-    num_logmu_p.setZero();
-    var_logmu_p.setZero();
-    // Calculate mean of logmu_k by population
-    for( int k=0; k<n_k; k++ ){
-      num_logmu_p(p_k(k)-1) += 1;
-      sum_logmu_p(p_k(k)-1) += logmu_k(k);
-    }
-    vector<Type> mean_logmu_p = sum_logmu_p / num_logmu_p;
-    // Calculate SD of logmu_k by population
-    for( int k=0; k<n_k; k++ ){
-      var_logmu_p(p_k(k)-1) += pow( logmu_k(k) - mean_logmu_p(p_k(k)-1), 2 );
-    }
-    vector<Type> sd_logmu_p = pow( var_logmu_p, 0.5 );
-
+    //vector<Type> sum_logmu_p(n_p);
+    //vector<Type> num_logmu_p(n_p);
+    //vector<Type> var_logmu_p(n_p);
+    //sum_logmu_p.setZero();
+    //num_logmu_p.setZero();
+    //var_logmu_p.setZero();
+    //// Calculate mean of logmu_k by population
+    //for( int k=0; k<n_k; k++ ){
+    //  num_logmu_p(p_k(k)-1) += 1;
+    //  sum_logmu_p(p_k(k)-1) += logmu_k(k);
+    //}
+    //vector<Type> mean_logmu_p = sum_logmu_p / num_logmu_p;
+    //// Calculate SD of logmu_k by population
+    //for( int k=0; k<n_k; k++ ){
+    //  var_logmu_p(p_k(k)-1) += pow( logmu_k(k) - mean_logmu_p(p_k(k)-1), 2 );
+    //}
+    //vector<Type> sd_logmu_p = pow( var_logmu_p, 0.5 );
+    //
     // Penalize low variance in predictive recruitment
     //Type Pen_lowvar_lnRhat = 1;    // Value used in Thorson-2020
     //if( Pen_lowvar_lnRhat > 0 ){
     //  jnll -= Pen_lowvar_lnRhat * sum(log(sd_logmu_p));
     //}
-    REPORT( sd_logmu_p );
+    //REPORT( sd_logmu_p );
   }
 
   // Calculate intercept
