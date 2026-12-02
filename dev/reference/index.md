@@ -10,6 +10,8 @@ Core tools for model fitting and diagnostics.
   : Detailed control for phylosem structure
 - [`beverton_holt()`](https://james-thorson-noaa.github.io/phylosem/dev/reference/beverton_holt.md)
   : Organize stock-recruit time series
+- [`linear()`](https://james-thorson-noaa.github.io/phylosem/dev/reference/linear.md)
+  : Linear model experiments
 
 ## Families
 
@@ -72,3 +74,5 @@ Data sets used for illustration and testing.
 
 - [`Mlifehist_ver1_0`](https://james-thorson-noaa.github.io/phylosem/dev/reference/Mlifehist_ver1_0.md)
   : Fisheries natural mortality example
+- [`gislason_2010`](https://james-thorson-noaa.github.io/phylosem/dev/reference/gislason_2010.md)
+  : Fisheries natural mortality at length example
