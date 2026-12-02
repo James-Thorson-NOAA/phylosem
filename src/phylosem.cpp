@@ -126,7 +126,7 @@ Type objective_function<Type>::operator() ()
   DATA_VECTOR( height_v );
   DATA_MATRIX( y_ij );
   DATA_UPDATE( y_ij ); // Experiment with cAIC
-  DATA_IVECTOR( v_i );
+  DATA_IVECTOR( v_i );  // C-style index
   DATA_IVECTOR( familycode_j );
   DATA_IVECTOR( linkcode_j );
   DATA_IVECTOR( sigmastart_j );

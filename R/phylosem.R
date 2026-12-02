@@ -39,9 +39,10 @@
 #'        phylogenetic tips (a.k.a. the Pagel-lambda term) using additional parameter \code{logitlambda}
 #' @param estimate_xbar character-vector listing columns of \code{data} for which to estimate the mean,
 #'        which is subtracted off of \code{data} prior to evaluating relationships among traits.
-#'        The default \code{estimate_xbar = NULL} estimates the mean for every column with at least one value
-#'        that is not \code{NA} (i.e., does *not* estimate the mean for latent variables).
+#'        The default \code{estimate_xbar = colnames(data)} estimates the mean for every column.
 #'        If you want to have no \code{xbar} parameters, use \code{estimate_xbar = vector()}.
+#'        Specifying code{estimate_xbar = NULL} estimates the mean for every column
+#'        with at least one non-NA observation, and is appropriate for phylogenetic factor analysis.
 #' @param estimate_kappa Boolean indicating whether to estimate a nonlinear scaling of branch
 #'        lengths (a.k.a. the Pagel-kappa term) using additional parameter \code{lnkappa}
 #' @param data_labels For each row of \code{data}, listing the corresponding name from
@@ -194,7 +195,7 @@ function( sem,
           estimate_lambda = FALSE,
           estimate_kappa = FALSE,
           data_labels = rownames(data),
-          estimate_xbar = NULL,
+          estimate_xbar = colnames(data),
           within_tips = NULL,
           control = phylosem_control() ){
 
@@ -253,13 +254,12 @@ function( sem,
     return(ram)
   }
 
-  # Errors / warnings;  not using `assertthat::assert_that` to avoid dependency
-  #if( estimate_ou==FALSE & fixed_root==TRUE ){
-  #  stop("`fixed_root=TRUE` is only applicable when `estimate_ou=TRUE`")
-  #}
-  #if( measurement_error==TRUE & estimate_lambda==TRUE ){
-  #  stop("measurement errors using `measurement_error=TRUE` are confounded with `estimate_lambda=TRUE`")
-  #}
+  # Process `estimate_xbar`
+  if( is.null(estimate_xbar) ){ # is TRUE for estimate_xbar = c()
+    estimate_xbar = na.omit( ifelse(colSums(!is.na(data))==0, NA, colnames(data)) )
+  }
+
+  # Check for errors
   assertDataFrame( data, types = "numeric" )
   assertClass( tree, classes = "phylo" )
   assertClass( control, classes = "phylosem_control" )
@@ -270,6 +270,8 @@ function( sem,
   #assertCharacter( estimate_xbar, min.len = 0, max.len = ncol(data) )
   #assertSubset(estimate_xbar, choices = colnames(data))
   assertSubset( estimate_xbar, choices = colnames(data), empty.ok = TRUE )
+  assertCharacter( data_labels, len = nrow(data) )
+  assertSubset( data_labels, choices = c(tree$tip.label,tree$node.label) )
 
   # Check within_tips
   if(is.null(within_tips)) within_tips = list()
@@ -341,20 +343,9 @@ function( sem,
 
   # associate each datum with tree
   v_i = match( data_labels, c(tree$tip.label,tree$node.label) )
-  if(any(is.na(v_i))){
-    stop("Check that all `data_labels` are present in `c(tree$tip.label,tree$node.label)`")
-  }
-
-  # Process `estimate_xbar`
-  if( is.null(estimate_xbar) ){ # is TRUE for estimate_xbar = c()
-    estimate_xbar = na.omit( ifelse(colSums(!is.na(data))==0, NA, colnames(data)) )
-  }else{
-    if( isFALSE(control$quiet) ){
-      if( !all(estimate_xbar %in% colnames(data)) ){
-        warning("Some `estimate_xbar` is not in the column names of `data`")
-      }
-    }
-  }
+  #if(any(is.na(v_i))){
+  #  stop("Check that all `data_labels` are present in `c(tree$tip.label,tree$node.label)`")
+  #}
 
   # Parse within_tips ... currently assumes only BH within_tips
   #if( n_p > 0 ){
@@ -454,16 +445,13 @@ function( sem,
     map_list = list()
     # Start off map_list$x_vj, which has multiple constraints
     map_list$x_vj = array( 1:prod(dim(parameters_list$x_vj)), dim=dim(parameters_list$x_vj) )
+
     # Turn off root for any variable with no measurements (i.e., latent-variables are defined with fixed mean)
-    map_list$x_vj[data_list$n_tip+1,] = ifelse( colSums(!is.na(data))==0, NA, map_list$x_vj[data_list$n_tip+1,] )
+    # Removing this in 2.0.0
+    #map_list$x_vj[data_list$n_tip+1,] = ifelse( colSums(!is.na(data))==0, NA, map_list$x_vj[data_list$n_tip+1,] )
 
     # Settings
-    #map_list$lnsigma_j = 1:length(parameters_list$lnsigma_j)
     for( j in 1:ncol(data)){
-      # Turn off SD of measurement error
-      if( data_list$familycode_j[j] %in% c(0,2,3) ){
-        #map_list$lnsigma_j[j] = NA
-      }
       if( data_list$familycode_j[j] == 0 ){
         # Fix random-effects for tips at their observed values
         parameters_list$x_vj[v_i,j] = ifelse( is.na(data_list$y_ij[,j]), parameters_list$x_vj[v_i,j], data_list$y_ij[,j] )

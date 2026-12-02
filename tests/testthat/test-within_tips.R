@@ -1,8 +1,8 @@
 
 
-context("Testing cross platform and R version compatibility")
+context("Testing within_tips functionality")
 
-test_that("phylosem Poisson-PCGLMM is working ", {
+test_that("gislason-2010 is stable ", {
   skip_on_cran()
 
   # Load data
@@ -41,7 +41,67 @@ test_that("phylosem Poisson-PCGLMM is working ", {
   #
   expect_equal(
     as.numeric(fit$opt$obj),
-    169.9676,
+    167.6609,
+    tol = 1e-2
+  )
+})
+
+test_that("within_tips matches existing options ", {
+  skip_on_cran()
+
+  # Load data
+  data( gislason_2010 )
+  tree = gislason_2010$tree
+  experiments = gislason_2010$data
+  experiments$ones = 1
+
+  # Format for phylosem
+  within_tips = vector("list", length = length(unique(experiments$validName)))
+  names(within_tips) = unique(experiments$validName)
+  for( i in seq_along(within_tips) ){
+    within_tips[[i]] = linear(
+      taxon = names(within_tips)[i],
+      data = subset( experiments, validName == names(within_tips)[i] ),
+      formula = log(M) ~ 0 + ones
+    )
+  }
+
+  # User interface
+  data = data.frame(
+    "ones" = rep(NA_real_, length(tree$tip.label)),
+    check.names = FALSE
+  )
+  sem = "
+    ones <-> ones, sd_residual
+  "
+
+  # Original way
+  fit0 = phylosem(
+    data = data.frame("logM" = log(experiments$M)),
+    data_labels = as.character(experiments$validName),
+    sem = "",
+    tree = tree,
+    family = list("logM" = gaussian()),
+    control = phylosem_control(
+      getsd = FALSE
+    )
+  )
+
+  fit1 = phylosem(
+    data = data.frame( "ones" = rep(NA_real_,nrow(experiments)) ),
+    data_labels = as.character(experiments$validName),
+    sem = sem,
+    tree = tree,
+    within_tips = within_tips,
+    control = phylosem_control(
+      getsd = FALSE
+    )
+  )
+
+  #
+  expect_equal(
+    as.numeric(fit0$opt$obj),
+    as.numeric(fit1$opt$obj),
     tol = 1e-2
   )
 })

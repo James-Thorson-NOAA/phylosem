@@ -22,6 +22,7 @@
 * Add `total_effect` as replacement for `sem::effects`
 * Move many plotting options to SUGGESTS to simplify install
 * Add Gislason et al. 2010 data set to demonstrate `within_tips`
+* Eliminate previous default behavior of fixing the root for a latent variable at zero
 
 # phylosem 1.1.4
 * removing `checkDepPackageVersion(dep_pkg="Matrix", this_pkg="TMB")` from `.onLoad()`

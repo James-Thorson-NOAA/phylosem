@@ -14,7 +14,7 @@ phylosem(
   estimate_lambda = FALSE,
   estimate_kappa = FALSE,
   data_labels = rownames(data),
-  estimate_xbar = NULL,
+  estimate_xbar = colnames(data),
   within_tips = NULL,
   control = phylosem_control()
 )
@@ -70,9 +70,10 @@ lengths (a.k.a. the Pagel-kappa term) using additional parameter \code{lnkappa}}
 
 \item{estimate_xbar}{character-vector listing columns of \code{data} for which to estimate the mean,
 which is subtracted off of \code{data} prior to evaluating relationships among traits.
-The default \code{estimate_xbar = NULL} estimates the mean for every column with at least one value
-that is not \code{NA} (i.e., does *not* estimate the mean for latent variables).
-If you want to have no \code{xbar} parameters, use \code{estimate_xbar = vector()}.}
+The default \code{estimate_xbar = colnames(data)} estimates the mean for every column.
+If you want to have no \code{xbar} parameters, use \code{estimate_xbar = vector()}.
+Specifying code{estimate_xbar = NULL} estimates the mean for every column
+with at least one non-NA observation, and is appropriate for phylogenetic factor analysis.}
 
 \item{within_tips}{Optional list containing output from \code{\link{beverton_holt}}, or other future options,
 representing experimental measurements that are used to estimate trait-cLUWA.
