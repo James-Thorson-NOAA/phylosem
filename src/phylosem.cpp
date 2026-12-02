@@ -148,8 +148,11 @@ Type objective_function<Type>::operator() ()
   int n_j = x_vj.cols();      // variables
   int n_i = y_ij.rows();      // data
   int n_g = group_j.maxCoeff();
-  // n_p = number of populations ... optional
-  // n_k = number of experimental observations ... optional
+  // n_p = number of Beverton-Holt populations ... optional
+  // n_k = number of Beverton-Holt observations ... optional
+  // n_l = number of linear-model observations ... optional
+  // n_m = number of columns for linear-model predictors ... optional
+  // n_q = number of sigmas for linear-models ... optional
   int vparent, vchild;
   int vroot = n_tip;          // vroot = n_tip+1 - 1, where latter -1 is converting from R to CPP indexing
 
@@ -402,6 +405,7 @@ Type objective_function<Type>::operator() ()
   }}
   jnll += jnll_ig.sum();
 
+  // within_tips: Beverton-Holt
   PARAMETER_VECTOR( logsigmaR_p );
   PARAMETER_VECTOR( logb_p );
   int n_p = logsigmaR_p.size();   // Number of populations
@@ -411,38 +415,9 @@ Type objective_function<Type>::operator() ()
     DATA_IVECTOR( v_k );    // R-index for vertex for each SR sample
     DATA_IVECTOR( p_k );    // R-index for population for each SR sample
     DATA_MATRIX( W_kz ); // W_kz.col(0)=R;   W_kz.col(1)=S;   W_kz.col(2)=SPRF0;   W_kz.col(3)=M
-    //DATA_MATRIX( U_pz ); // U_pz.col(0)=log_SPR0;   U_pz.col(1)=log_M
-    //DATA_INTEGER( variation_in_compensation ); // 0: no variation.  1: yes variation
-    //DATA_STRING( form ); // "MAER" (maximum annual excess replacement) or "MLER" (maximum lifetime excess replacement)
     DATA_IVECTOR( form_k ); // 1: MLER;   2: MAER
     DATA_MATRIX( options_pz );  // options_pz(p,0) = SD_logb
     int n_k = W_kz.rows();   // Number of SR samples
-
-    // Denominator, to convert annual to lifetime if necessary
-    //vector<Type> denom_k( n_k );
-    //for( int k=0; k < n_k; k++ ){
-    //  if( form_k(k) == 2 ){
-    //    denom_k(k) = 1.0 - exp(-1.0 * W_kz(k,3));
-    //  }else{
-    //    denom_k(k) = 1.0;
-    //  }
-    //}
-    //
-    // Stock-specific variation in maximum lifetime replacement rate
-    // Using 1 + value to ensure MLRR > 1, matching FishLife v2 (i.e., Thorson 2020)
-    //vector<Type> MLRR_p( n_p );
-    //if( variation_in_compensation == 1 ){
-    //  PARAMETER_VECTOR( phi_p );   // Stock-specific variation in density dependence, log(MAER) or log(MLER)
-    //  PARAMETER( logsigmaphi );
-    //  for( int p=0; p < n_p; p++ ){
-    //    jnll -= dnorm( phi_p(p), x_vj( v_p(p)-1, j_phi-1 ), exp(logsigmaphi), true);
-    //    MLRR_p(p) = 1.0 + exp(phi_p(p)) / denom_p(p);
-    //  }
-    //}else{
-    //  for( int p=0; p < n_p; p++ ){
-    //    MLRR_p(p) = 1.0 + exp(x_vj( v_p(p)-1, j_phi-1 )) / denom_p(p);
-    //  }
-    //}
 
     // convert to slope at the origin and steepness
     vector<Type> MLRR_k( n_k );
@@ -461,13 +436,12 @@ Type objective_function<Type>::operator() ()
     }
 
     vector<Type> jnll_k( n_k );
-    jnll_k.setZero();
     vector<Type> logmu_k( n_k );
     vector<Type> sigmaR_p = exp(logsigmaR_p);
     vector<Type> b_p = exp(logb_p);
     for( int k=0; k < n_k; k++ ){
       logmu_k(k) = loga_k(k) + log( W_kz(k,1) / (1.0 + W_kz(k,1) / b_p(p_k(k)-1) ) );
-      jnll_k(k) -= dnorm( log(W_kz(k,0)), logmu_k(k), sigmaR_p(p_k(k)-1), true );
+      jnll_k(k) = -dnorm( log(W_kz(k,0)), logmu_k(k), sigmaR_p(p_k(k)-1), true );
     }
     jnll += jnll_k.sum();
     // Include dnorm(logb, 0, 10) penalty to match Thorson 2020
@@ -482,32 +456,40 @@ Type objective_function<Type>::operator() ()
     REPORT( MLRR_k );
     REPORT( h_k );
     REPORT( jnll_k );
+  }
 
-    // Calculate CV in logmu_k by population
-    //vector<Type> sum_logmu_p(n_p);
-    //vector<Type> num_logmu_p(n_p);
-    //vector<Type> var_logmu_p(n_p);
-    //sum_logmu_p.setZero();
-    //num_logmu_p.setZero();
-    //var_logmu_p.setZero();
-    //// Calculate mean of logmu_k by population
-    //for( int k=0; k<n_k; k++ ){
-    //  num_logmu_p(p_k(k)-1) += 1;
-    //  sum_logmu_p(p_k(k)-1) += logmu_k(k);
-    //}
-    //vector<Type> mean_logmu_p = sum_logmu_p / num_logmu_p;
-    //// Calculate SD of logmu_k by population
-    //for( int k=0; k<n_k; k++ ){
-    //  var_logmu_p(p_k(k)-1) += pow( logmu_k(k) - mean_logmu_p(p_k(k)-1), 2 );
-    //}
-    //vector<Type> sd_logmu_p = pow( var_logmu_p, 0.5 );
-    //
-    // Penalize low variance in predictive recruitment
-    //Type Pen_lowvar_lnRhat = 1;    // Value used in Thorson-2020
-    //if( Pen_lowvar_lnRhat > 0 ){
-    //  jnll -= Pen_lowvar_lnRhat * sum(log(sd_logmu_p));
-    //}
-    //REPORT( sd_logmu_p );
+  // within_tips: linear
+  PARAMETER_VECTOR( logsigmaY_q );
+  PARAMETER_VECTOR( gamma_m );
+  if( logsigmaY_q.size() > 0 ){
+    DATA_IVECTOR( varies_m );
+    DATA_IVECTOR( j_m );     // R-index
+    DATA_IVECTOR( v_l );     // R-index
+    DATA_MATRIX( X_lm );
+    DATA_VECTOR( y_l );
+    DATA_IVECTOR( q_l );     // R-index
+
+    // globals
+    int n_l = X_lm.rows();
+    int n_m = X_lm.cols();
+    vector<Type> sigmaY_q = exp(logsigmaY_q);
+
+    // loop through linear models
+    vector<Type> mu_l( n_l );
+    vector<Type> jnll_l( n_l );
+    mu_l.setZero();
+    for( int l=0; l < n_l; l++ ){
+    for( int m=0; m < n_m; m++ ){
+      if( varies_m(m) == 1 ){
+        mu_l(l) += x_vj( v_l(l)-1, j_m(m)-1 ) * X_lm(l,m);
+      }else{
+        mu_l(l) += gamma_m(m) * X_lm(l,m);
+      }
+      jnll_l(l) = -dnorm( y_l(l), mu_l(l), sigmaY_q(q_l(l)-1), true );
+    }}
+    jnll += jnll_l.sum();
+    REPORT( mu_l );
+    REPORT( jnll_l );
   }
 
   // Calculate intercept

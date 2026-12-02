@@ -62,3 +62,4 @@ VignetteBuilder: knitr
 URL: https://james-thorson-noaa.github.io/phylosem/
 BugReports: https://github.com/James-Thorson-NOAA/phylosem/issues
 Config/roxygen2/version: 8.1.1
+LazyData: true

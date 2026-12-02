@@ -274,16 +274,17 @@ function( sem,
   # Check within_tips
   if(is.null(within_tips)) within_tips = list()
   assertList( within_tips, types = "phylosem_within_tips" )
-  n_p = length(within_tips)
+  #n_p = length(within_tips)
   type_p = sapply( within_tips, FUN = function(x) x$type )
   if( any(type_p == "BH") ){
     if( isFALSE( "phi" %in% colnames(data)) ){
       stop("`data` must include `phi` if any `within_tips` has type = `BH`")
     }
   }
-  if( any(type_p != "BH") ){
-    stop("within_tips is currently implemented only for type = `BH`")
-  }
+  assertSubset( type_p, choices = c("BH","linear"), empty.ok = TRUE )
+  #if( !all(type_p %in% c("linear","BH")) ){
+  #  stop("within_tips is currently implemented only for type = `BH`")
+  #}
 
   #if( isFALSE(is(control, "phylosem_control")) ) stop("`control` must be made by `phylosem_control()`")
 
@@ -356,20 +357,8 @@ function( sem,
   }
 
   # Parse within_tips ... currently assumes only BH within_tips
-  if( n_p > 0 ){
-    bh_list = lapply(
-      seq_along(within_tips),
-      FUN = function(i){
-        cbind(
-          v = match( within_tips[[i]]$data$taxon, c(tree$tip.label,tree$node.label) ),
-          experiment = i,
-          form = ifelse( within_tips[[i]]$form == "MLER", 1, 2 ),
-          within_tips[[i]]$data[,c("R","S","SPRF0","M")] )
-      }
-    )
-    bh_data = do.call( rbind, bh_list )
-    options_pz = cbind( SD_logb = sapply(within_tips, FUN = function(x) x$SD_logb) )
-  }
+  #if( n_p > 0 ){
+  #}
 
   # distribution/link
   build_distributions <-
@@ -504,18 +493,20 @@ function( sem,
     # Build random
     random = c("x_vj")
 
-    if( n_p > 0 ){
-      #population_data = within_tips$population_data
-      #time_data = within_tips$time_data
-
-      # match populations to tree
-      #population_data$v_p = match( population_data[,'species'], c(tree$tip.label,tree$node.label) )
-      #population_data = na.omit(population_data)
-      #n_p = length(unique(population_data[,'population']))
-
-      # match time-series to population
-      #time_data$p_k = match( time_data[,'population'], population_data[,'population'] )
-      #time_data = na.omit(time_data)
+    # Deal with within_tip = "BH"
+    if( any(type_p == "BH") ){
+      bh_list = lapply(
+        which(type_p == "BH"),
+        FUN = function(i){
+          cbind(
+            v = match( within_tips[[i]]$data$taxon, c(tree$tip.label,tree$node.label) ),
+            experiment = i,
+            form = ifelse( within_tips[[i]]$form == "MLER", 1, 2 ),
+            within_tips[[i]]$data[,c("R","S","SPRF0","M")] )
+        }
+      )
+      bh_data = do.call( rbind, bh_list )
+      options_pz = cbind( SD_logb = sapply(within_tips, FUN = function(x) x$SD_logb) )
 
       # Augment data
       data_list = c(
@@ -532,20 +523,63 @@ function( sem,
       )
 
       # Augment parameters
-      logsigmaR_p = rep(0, n_p)
-      logb_p = rep(0, n_p)
-
-      #if( isTRUE(within_tips$variation_in_compensation) ){
-      #  parameters_list$phi_p = rep(0, n_p)
-      #  parameters_list$logsigmaphi = 0
-      #  random = c(random, "phi_p")
-      #}
+      parameters_list$logsigmaR_p = rep(0, sum(type_p == "BH"))
+      parameters_list$logb_p = rep(0, sum(type_p == "BH"))
     }else{
-      logsigmaR_p = numeric(0)
-      logb_p = numeric(0)
+      parameters_list$logsigmaR_p = numeric(0)
+      parameters_list$logb_p = numeric(0)
     }
-    parameters_list$logsigmaR_p = logsigmaR_p
-    parameters_list$logb_p = logb_p
+
+    # Deal with within_tip = "linear"
+    if( any(type_p == "linear") ){
+      # Unpack
+      within_tips_linear = within_tips[type_p == "linear"]
+      X_list = lapply(within_tips_linear, \(x) x$X )
+      cols <- unique(unlist(lapply(X_list, \(x) colnames(x) )))
+      X_lm <- do.call(
+        rbind,
+        lapply( X_list, \(x) expand_matrix(x,cols) )
+      )
+      y_l = do.call(
+        c,
+        lapply( within_tips_linear, \(x) x$y )
+      )
+      linear_taxon = rep(
+        sapply( within_tips_linear, \(x) x$taxon ),
+        times = sapply(X_list,nrow)
+      )
+      v_l = match( linear_taxon, c(tree$tip.label,tree$node.label) )
+      if( any(is.na(v_l)) ) stop("some taxon in within_tips does not match tree")
+      linear_sigma = factor(do.call(
+        c,
+        lapply( within_tips_linear, \(x) x$sigma_name )
+      ))
+      q_l = rep( as.numeric(linear_sigma), times = sapply(X_list,nrow) )
+      j_m = match( colnames(X_lm), colnames(data) )
+      varies_m = !is.na(j_m)
+      j_m = ifelse( is.na(j_m), 0, j_m )
+
+      # Augment data
+      data_list = c(
+        data_list,
+        list(
+          varies_m = varies_m,
+          j_m = j_m,          # only uses values where varies_m = 1
+          v_l = v_l,
+          X_lm = X_lm,
+          y_l = y_l,
+          q_l = q_l
+        )
+      )
+
+      # Augment parameters
+      parameters_list$logsigmaY_q = rep(0, max(q_l))
+      parameters_list$gamma_m = rep(0, ncol(X_lm))
+      map_list$gamma_m = factor(ifelse( varies_m, NA, seq_len(ncol(X_lm)) ))
+    }else{
+      parameters_list$logsigmaY_q = numeric(0)
+      parameters_list$gamma_m = numeric(0)
+    }
 
     # Bundle
     tmb_inputs = list(
@@ -560,6 +594,12 @@ function( sem,
       stop("Check contents of `tmb_inputs`")
     }
   }
+
+  # During development
+  #setwd(R'(C:\Users\jtuth\Documents\GitHub\phylosem\src)')
+  #dyn.unload( dynlib("phylosem") )
+  #TMB::compile("phylosem.cpp", framework = "TMBad")
+  #dyn.load( dynlib("phylosem") )
 
   # Necessary when using variables as paths
   TMB::config(tmbad.atomic_sparse_log_determinant = FALSE, DLL = "phylosem")
