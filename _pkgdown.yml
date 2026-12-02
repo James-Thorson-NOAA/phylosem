@@ -27,6 +27,7 @@ reference:
   - phylosem
   - phylosem_control
   - beverton_holt
+  - linear
 
 - title: 'Families'
   desc: |
@@ -69,4 +70,5 @@ reference:
     Data sets used for illustration and testing.
   contents:
   - Mlifehist_ver1_0
+  - gislason_2010
 

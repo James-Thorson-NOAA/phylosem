@@ -1,5 +1,6 @@
 
 #devtools::install_local( R'(C:\Users\jtuth\Documents\GitHub\phylosem)' )
+#devtools::install_github( "james-thorson-NOAA/phylosem@dev" )
 library(phylosem)
 
 # Load data
@@ -17,7 +18,7 @@ within_tips = vector("list", length = length(unique(experiments$validName)))
 names(within_tips) = unique(experiments$validName)
 for( i in seq_along(within_tips) ){
   sub = subset( experiments, validName == names(within_tips)[i] )
-  within_tips[[i]] = phylosem:::linear(
+  within_tips[[i]] = linear(
     taxon = names(within_tips)[i],
     data = sub,
     formula = log(M) ~ 1 + log(L) + log(Linf) + log(K)
