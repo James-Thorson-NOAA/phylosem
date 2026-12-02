@@ -15,7 +15,7 @@ phylosem(
   estimate_lambda = FALSE,
   estimate_kappa = FALSE,
   data_labels = rownames(data),
-  estimate_xbar = NULL,
+  estimate_xbar = colnames(data),
   within_tips = NULL,
   control = phylosem_control()
 )
@@ -101,11 +101,12 @@ phylosem(
 
   character-vector listing columns of `data` for which to estimate the
   mean, which is subtracted off of `data` prior to evaluating
-  relationships among traits. The default `estimate_xbar = NULL`
-  estimates the mean for every column with at least one value that is
-  not `NA` (i.e., does \*not\* estimate the mean for latent variables).
+  relationships among traits. The default
+  `estimate_xbar = colnames(data)` estimates the mean for every column.
   If you want to have no `xbar` parameters, use
-  `estimate_xbar = vector()`.
+  `estimate_xbar = vector()`. Specifying codeestimate_xbar = NULL
+  estimates the mean for every column with at least one non-NA
+  observation, and is appropriate for phylogenetic factor analysis.
 
 - within_tips:
 

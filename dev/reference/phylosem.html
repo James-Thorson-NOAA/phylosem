@@ -56,7 +56,7 @@
 <span>  estimate_lambda <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  estimate_kappa <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  data_labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">rownames</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span>,</span>
-<span>  estimate_xbar <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  estimate_xbar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/colnames.html" class="external-link">colnames</a></span><span class="op">(</span><span class="va">data</span><span class="op">)</span>,</span>
 <span>  within_tips <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  control <span class="op">=</span> <span class="fu"><a href="phylosem_control.html">phylosem_control</a></span><span class="op">(</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -135,9 +135,10 @@ lengths (a.k.a. the Pagel-kappa term) using additional parameter <code>lnkappa</
 <dt id="arg-estimate-xbar">estimate_xbar<a class="anchor" aria-label="anchor" href="#arg-estimate-xbar"></a></dt>
 <dd><p>character-vector listing columns of <code>data</code> for which to estimate the mean,
 which is subtracted off of <code>data</code> prior to evaluating relationships among traits.
-The default <code>estimate_xbar = NULL</code> estimates the mean for every column with at least one value
-that is not <code>NA</code> (i.e., does *not* estimate the mean for latent variables).
-If you want to have no <code>xbar</code> parameters, use <code>estimate_xbar = vector()</code>.</p></dd>
+The default <code>estimate_xbar = colnames(data)</code> estimates the mean for every column.
+If you want to have no <code>xbar</code> parameters, use <code>estimate_xbar = vector()</code>.
+Specifying codeestimate_xbar = NULL estimates the mean for every column
+with at least one non-NA observation, and is appropriate for phylogenetic factor analysis.</p></dd>
 
 
 <dt id="arg-within-tips">within_tips<a class="anchor" aria-label="anchor" href="#arg-within-tips"></a></dt>
