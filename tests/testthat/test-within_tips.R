@@ -9,11 +9,6 @@ test_that("phylosem Poisson-PCGLMM is working ", {
   data( gislason_2010 )
   tree = gislason_2010$tree
   experiments = gislason_2010$data
-  experiments$A = 0.65 * experiments$L. * experiments$K
-  experiments$LoverLinf = experiments$L / experiments$L.
-
-  # Published regression
-  summary(lm(log(M) ~ 1 + log(L) + log(Linf) + log(K), data = experiments))
 
   # Format for phylosem
   within_tips = vector("list", length = length(unique(experiments$validName)))
@@ -35,7 +30,6 @@ test_that("phylosem Poisson-PCGLMM is working ", {
   sem = "
     (Intercept) <-> (Intercept), sd_residual
   "
-
   fit = phylosem(
     data = data,
     data_labels = tree$tip.label,
