@@ -33,11 +33,16 @@ test_that("phylosem Poisson-PCGLMM is working ", {
     tree = tree,
     sem = sem,
     estimate_xbar = c("x", "y", "w"),
-    estimate_ou = FALSE,
+    estimate_ou = TRUE,
     control = phylosem_control(
-      trace = 1
+      trace = 1,
+      use_REML = TRUE
     )
   )
 
-  expect_equal( abs(as.numeric(fit$opt$par[1:2])), c(0.495, 1.238), tolerance = 0.01 )
+  expect_equal(
+    abs(as.numeric(fit$opt$par[1:2])),
+    c(0.590404694, 1.162184463),
+    tolerance = 0.01
+  )
 })

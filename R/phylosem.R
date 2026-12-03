@@ -40,7 +40,7 @@
 #' @param estimate_xbar character-vector listing columns of \code{data} for which to estimate the mean,
 #'        which is subtracted off of \code{data} prior to evaluating relationships among traits.
 #'        The default \code{estimate_xbar = colnames(data)} estimates the mean for every column.
-#'        If you want to have no \code{xbar} parameters, use \code{estimate_xbar = vector()}.
+#'        If you want to have no \code{xbar} parameters, use \code{estimate_xbar = character()}.
 #'        Specifying code{estimate_xbar = NULL} estimates the mean for every column
 #'        with at least one non-NA observation, and is appropriate for phylogenetic factor analysis.
 #' @param estimate_kappa Boolean indicating whether to estimate a nonlinear scaling of branch
@@ -462,11 +462,18 @@ function( sem,
       map_list$lnalpha = factor(NA)
     }
     if( estimate_ou==FALSE ){
-      map_list$xbar_j = factor(rep( NA, length(parameters_list$xbar_j) ))
-    }else{
-      #map_list$xbar_j = factor( ifelse(colSums(!is.na(data))==0, NA, 1:ncol(data)) )
-      map_list$xbar_j = factor( ifelse(colnames(data) %in% estimate_xbar, seq_len(ncol(data)), NA) )
-    }
+      # Turn off xbar for any BM variable
+      # Removing this in 2.0.0
+      #map_list$xbar_j = factor(rep( NA, length(parameters_list$xbar_j) ))
+
+      # Fixing root for any BM variable
+      # Adding this in 2.0.0
+      map_list$x_vj[data_list$n_tip+1,] = NA
+      parameters_list$x_vj[data_list$n_tip+1,] = 0      # in CPP, root value is redefined as xbar_j
+    }#else{
+    #  #map_list$xbar_j = factor( ifelse(colSums(!is.na(data))==0, NA, 1:ncol(data)) )
+    #  map_list$xbar_j = factor( ifelse(colnames(data) %in% estimate_xbar, seq_len(ncol(data)), NA) )
+    #}
     if( estimate_lambda==FALSE ){
       map_list$logitlambda = factor(NA)
     }
@@ -474,12 +481,18 @@ function( sem,
       map_list$lnkappa = factor(NA)
     }
 
+    map_list$xbar_j = factor( ifelse(colnames(data) %in% estimate_xbar, seq_len(ncol(data)), NA) )
+
     # wrap up map_list$x_vj
     map_list$x_vj = factor(map_list$x_vj)
     #map_list$lnsigma_j = factor(map_list$lnsigma_j)
 
     # Build random
-    random = c("x_vj")
+    if( isTRUE(control$use_REML) ){
+      random = c("x_vj", "xbar_j")
+    }else{
+      random = c("x_vj")
+    }
 
     # Deal with within_tip = "BH"
     if( any(type_p == "BH") ){
@@ -694,6 +707,11 @@ function( sem,
 #' @param run_model Boolean indicating whether to estimate parameters (the default), or
 #'        instead to return the model inputs and compiled TMB object without running;
 #' @param quiet Boolean indicating whether to run model printing messages to terminal or not;
+#' @param use_REML Boolean indicating whether to use Restricted Maximum Likelihood (REML)
+#'        estimation, i.e., treate xbar_j as a random effect.  phylosem prior to release
+#'        2.0.0 always used REML, so the default is TRUE to maintain backwards
+#'        consistency.  Using REML will mitigate one (small) source of bias in
+#'        estimated variance parameters.
 #' @param getJointPrecision whether to get the joint precision matrix.  Passed
 #'        to \code{\link[TMB]{sdreport}}.
 #' @param profile Parameters to profile out of the likelihood (this subset will be
@@ -715,6 +733,7 @@ function( nlminb_loops = 1,
           getsd = TRUE,
           quiet = FALSE,
           run_model = TRUE,
+          use_REML = TRUE,
           getJointPrecision = FALSE,
           profile = c(),
           tmb_inputs = NULL ){
@@ -729,6 +748,7 @@ function( nlminb_loops = 1,
     getsd = getsd,
     quiet = quiet,
     run_model = run_model,
+    use_REML = use_REML,
     getJointPrecision = getJointPrecision,
     profile = profile,
     tmb_inputs = tmb_inputs

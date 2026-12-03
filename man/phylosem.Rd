@@ -71,7 +71,7 @@ lengths (a.k.a. the Pagel-kappa term) using additional parameter \code{lnkappa}}
 \item{estimate_xbar}{character-vector listing columns of \code{data} for which to estimate the mean,
 which is subtracted off of \code{data} prior to evaluating relationships among traits.
 The default \code{estimate_xbar = colnames(data)} estimates the mean for every column.
-If you want to have no \code{xbar} parameters, use \code{estimate_xbar = vector()}.
+If you want to have no \code{xbar} parameters, use \code{estimate_xbar = character()}.
 Specifying code{estimate_xbar = NULL} estimates the mean for every column
 with at least one non-NA observation, and is appropriate for phylogenetic factor analysis.}
 

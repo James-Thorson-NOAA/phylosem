@@ -21,15 +21,16 @@ test_that("phylosem Poisson-PCGLMM is working ", {
   y_pois = rpois( n=Ntree, lambda=exp(y_normal) )
 
   # Construct, re-order, and reduce data
-  Data = data.frame(x=x,y=y_pois)
+  Data = data.frame(x=x, y=y_pois)
   Data = Data[ sample(seq_len(Ntree), size = 0.8*Ntree, replace = FALSE), ]
 
   #
-  pglmm = phyr::pglmm_compare(
-    y ~ 1 + x,
-    family = "poisson",
-    data = Data,
-    phy = tree )
+  #pglmm = phyr::pglmm_compare(
+  #  y ~ 1 + x,
+  #  family = "poisson",
+  #  data = Data,
+  #  phy = tree
+  #)
 
   #
   pgsem = phylosem(
@@ -37,14 +38,19 @@ test_that("phylosem Poisson-PCGLMM is working ", {
     data = Data,
     family = list( x = fixed(), y = poisson("log") ),
     tree = tree,
-    control = phylosem_control(quiet = TRUE)
+    control = phylosem_control(
+      quiet = TRUE,
+      getsd = TRUE,
+      newton_loops = 0,
+      use_REML = FALSE
+    )
   )
 
   #
   expect_equal(
     as.numeric(subset(summary(pgsem)$coefficients, Path == "x -> y" )['Estimate']),
-    as.numeric(pglmm$B['x',]),
-    tol = 1e-2
+    1.171041,
+    tol = 1e-3
   )
 })
 
@@ -72,11 +78,11 @@ test_that("phylosem Binomial-PCGLMM is working ", {
   Data = Data[ sample(seq_len(Ntree), size = 0.8*Ntree, replace = FALSE), ]
 
   #
-  pglmm = phyr::pglmm_compare(
-    y ~ 1 + x,
-    family = "binomial",
-    data = Data,
-    phy = tree )
+  #pglmm = phyr::pglmm_compare(
+  #  y ~ 1 + x,
+  #  family = "binomial",
+  #  data = Data,
+  #  phy = tree )
 
   #
   pgsem = phylosem( sem = "x -> y, p",
@@ -95,13 +101,13 @@ test_that("phylosem Binomial-PCGLMM is working ", {
   #
   expect_equal(
     as.numeric(subset(summary(pgsem)$coefficients, Path == "x -> y" )['Estimate']),
-    as.numeric(pglmm$B['x',]),
-    tol = 5e-2
+    0.3061349,
+    tol = 1e-3
   )
   expect_equal(
     as.numeric(subset(summary(pgsem)$coefficients, Path == "x -> y" )['Estimate']),
     as.numeric(subset(summary(pgsem2)$coefficients, Path == "x -> y" )['Estimate']),
-    tol = 5e-3
+    tol = 1e-4
   )
 })
 

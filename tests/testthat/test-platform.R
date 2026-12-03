@@ -14,12 +14,20 @@ test_that("phylosem example is working ", {
     BM -> NL, p3
     NL -> DD, p4
   "
-  psem = phylosem( sem = model,
-          data = rhino[,c("BM","NL","DD","RS","LS")],
-          tree = rhino_tree,
-          control = phylosem_control( getJointPrecision=TRUE ) )
+  psem = phylosem(
+    sem = model,
+    data = rhino[,c("BM","NL","DD","RS","LS")],
+    tree = rhino_tree,
+    control = phylosem_control(
+      getJointPrecision=TRUE
+    )
+  )
   # Check objective function
-  expect_equal( as.numeric(psem$opt$obj), 1087.686, tolerance=1e-2 )
+  expect_equal(
+    as.numeric(psem$opt$obj),
+    1087.686,
+    tolerance = 1e-2
+  )
 
   # Convert and plot using phylopath
   as_fitted_DAG(psem)
@@ -37,14 +45,18 @@ test_that("phylosem example is working ", {
   vcov(psem, which="both")
 
   #
-  psem_full = phylosem( sem = model,
-        data = rhino[,c("BM","NL","DD","RS","LS")],
-        tree = rhino_tree,
-        estimate_ou = TRUE,
-        estimate_lambda = TRUE,
-        estimate_kappa = TRUE,
-        control = phylosem_control( getsd = FALSE,
-                                    quiet = TRUE ) )
+  psem_full = phylosem(
+    sem = model,
+    data = rhino[,c("BM","NL","DD","RS","LS")],
+    tree = rhino_tree,
+    estimate_ou = TRUE,
+    estimate_lambda = TRUE,
+    estimate_kappa = TRUE,
+    control = phylosem_control(
+      getsd = FALSE,
+      quiet = TRUE
+    )
+  )
 
   #
   model2 = "
@@ -54,7 +66,7 @@ test_that("phylosem example is working ", {
     DD -> RS, p1
   "
   myset = compare_phylosem(
-    sem_set = list("one"=model,"two"=model2),
+    sem_set = list("one"=model, "two"=model2),
     data = rhino[,c("BM","NL","DD","RS","LS")],
     tree = rhino_tree
   )

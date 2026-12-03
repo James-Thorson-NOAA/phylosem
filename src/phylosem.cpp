@@ -267,6 +267,10 @@ Type objective_function<Type>::operator() ()
   }else{
     rho_v(vroot) = NAN;
     var_v(vroot) = NAN;
+    // Fix root at mean ... starting in 2.0.0
+    for(int j=0; j<n_j; j++){
+      x_vj(vroot,j) = xbar_j(j);
+    }
   }
   // Distribution of OU evolution -- Edges
   for(int e=0; e<n_e; e++){ // PARALLEL_REGION
