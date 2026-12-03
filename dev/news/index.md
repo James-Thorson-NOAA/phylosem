@@ -37,7 +37,9 @@
   of REML for BM models, but was previously FALSE for OU models (so no
   perfect match for backwards compatibility).
 - Add nested.Rmd vignette, and continue to expand test-within_tips.R
-  tests
+  tests  
+- add test-natural-mortality.R test, which replicates the Thorson et
+  al. 2023 F&F paper
 
 ## phylosem 1.1.4
 

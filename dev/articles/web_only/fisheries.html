@@ -83,25 +83,26 @@ as stock-recruit and natural mortality parameters.</p>
 <h2 id="preparing-the-then-et-al--mortality-database">Preparing the Then et al. mortality database<a class="anchor" aria-label="anchor" href="#preparing-the-then-et-al--mortality-database"></a>
 </h2>
 <p>To demonstrate the potential role for PCM in fisheries science, we
-re-analyze a foundational dataset compiled by <a href="https://www.vims.edu/research/departments/fisheries/programs/mort_db/" class="external-link">Then
-et al.</a>. We specifically download the file “Mlifehist_ver1.0.csv” and
-then include a copy as a data object in package <em>phylosem</em> to
-simplify the following demonstration. This demonstration then provides
-basic syntax and output from PCM, showing the relationship between
-natural mortality rate, longevity, and growth parameters.</p>
-<p>To do so, we first load a phylogeny for fishes using package
+replicate <span class="citation">(Thorson 2024)</span> by re-analyzing a
+foundational dataset compiled by [<span class="citation">Then et al.
+(2015)</span>][Available online](<a href="https://www.vims.edu/research/departments/fisheries/programs/mort_db/" class="external-link uri">https://www.vims.edu/research/departments/fisheries/programs/mort_db/</a>).
+We specifically download the file “Mlifehist_ver1.0.csv” and then
+include a copy as a data object in package <em>phylosem</em> to simplify
+the following demonstration. This demonstration then provides basic
+syntax and output from PCM, showing the relationship between natural
+mortality rate, longevity, and growth parameters.</p>
+<p>To do so, we first load a phylogeny for fishes saved from package
 <em>fishtree</em>, which includes several versions of a phylogeny for
-fishes develoepd by <a href="https://doi.org/10.1038/s41586-018-0273-1" class="external-link">Rabosky et al.</a>. We
-then associate all trait data with a tip label from that phylogeny, and
-provide convenient names for the modeled variables.</p>
+fishes develoepd by <span class="citation">(Rabosky et al. 2018)</span>.
+We then associate all trait data with a tip label from that phylogeny,
+and provide convenient names for the modeled variables.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Load packages</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://james-thorson-noaa.github.io/phylosem/">phylosem</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://fishtreeoflife.org/" class="external-link">fishtree</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="co"># Download tree</span></span>
-<span><span class="va">out</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/fishtree/man/fishtree_complete_phylogeny.html" class="external-link">fishtree_complete_phylogeny</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">tree</span> <span class="op">=</span> <span class="va">out</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span></span>
+<span><span class="co"># load tree</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span> <span class="st">"fishtree_phylo"</span> <span class="op">)</span></span>
+<span><span class="va">tree</span> <span class="op">=</span> <span class="va">fishtree_phylo</span></span>
 <span></span>
 <span><span class="co"># Load data object</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span> <span class="va">Mlifehist_ver1_0</span> <span class="op">)</span></span>
@@ -451,7 +452,27 @@ coefficients are very similar to estimates when using phyogeny.</p>
 <span><span class="co">#&gt; Warning: Cannot determine which variables of this model are binary, so the scale of its coefficients is unknown.</span></span>
 <span><span class="co">#&gt;   Paths into a binary variable are log odds ratios, while paths into a continuous variable are standardized regression coefficients.</span></span>
 <span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> This model was fitted by a version of phylopath older than 1.4.0, which did not record it. Refit it to label the coefficients, and to stop receiving this warning.</span></span></code></pre></div>
-<p><img src="fisheries_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="384"></p>
+<p><img src="fisheries_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="384">
+# Works cited</p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-rabosky_inverse_2018" class="csl-entry">
+Rabosky, Daniel L., Jonathan Chang, Pascal O. Title, et al. 2018.
+<span>“An Inverse Latitudinal Gradient in Speciation Rate for Marine
+Fishes.”</span> <em>Nature</em> 559 (7714): 392–95. <a href="https://doi.org/10.1038/s41586-018-0273-1" class="external-link">https://doi.org/10.1038/s41586-018-0273-1</a>.
+</div>
+<div id="ref-then_evaluating_2015" class="csl-entry">
+Then, Amy Y, John M Hoenig, Norman G Hall, and David A Hewitt. 2015.
+<span>“Evaluating the Predictive Performance of Empirical Estimators of
+Natural Mortality Rate Using Information on over 200 Fish
+Species.”</span> <em>ICES Journal of Marine Science</em> 72 (1): 82–92.
+<a href="https://doi.org/10.1093/icesjms/fsu136" class="external-link">https://doi.org/10.1093/icesjms/fsu136</a>.
+</div>
+<div id="ref-thorson_trees_2024" class="csl-entry">
+Thorson, James T. 2024. <span>“Trees for Fishes: <span>The</span>
+Neglected Role for Phylogenetic Comparative Methods in Fisheries
+Science.”</span> <em>Fish and Fisheries</em> 25 (1): 168–79. <a href="https://doi.org/10.1111/faf.12800" class="external-link">https://doi.org/10.1111/faf.12800</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

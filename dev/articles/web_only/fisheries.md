@@ -12,29 +12,29 @@ and natural mortality parameters.
 ## Preparing the Then et al. mortality database
 
 To demonstrate the potential role for PCM in fisheries science, we
-re-analyze a foundational dataset compiled by [Then et
-al.](https://www.vims.edu/research/departments/fisheries/programs/mort_db/).
+replicate (Thorson 2024) by re-analyzing a foundational dataset compiled
+by \[Then et al. (2015)\]\[Available
+online\](<https://www.vims.edu/research/departments/fisheries/programs/mort_db/>).
 We specifically download the file “Mlifehist_ver1.0.csv” and then
 include a copy as a data object in package *phylosem* to simplify the
 following demonstration. This demonstration then provides basic syntax
 and output from PCM, showing the relationship between natural mortality
 rate, longevity, and growth parameters.
 
-To do so, we first load a phylogeny for fishes using package *fishtree*,
-which includes several versions of a phylogeny for fishes develoepd by
-[Rabosky et al.](https://doi.org/10.1038/s41586-018-0273-1). We then
-associate all trait data with a tip label from that phylogeny, and
-provide convenient names for the modeled variables.
+To do so, we first load a phylogeny for fishes saved from package
+*fishtree*, which includes several versions of a phylogeny for fishes
+develoepd by (Rabosky et al. 2018). We then associate all trait data
+with a tip label from that phylogeny, and provide convenient names for
+the modeled variables.
 
 ``` r
 
 # Load packages
 library(phylosem)
-library(fishtree)
 
-# Download tree
-out = fishtree_complete_phylogeny()
-tree = out[[1]]
+# load tree
+data( "fishtree_phylo" )
+tree = fishtree_phylo
 
 # Load data object
 data( Mlifehist_ver1_0 )
@@ -260,4 +260,19 @@ plot(my_fitted_DAG, type="color")
 #> ℹ This model was fitted by a version of phylopath older than 1.4.0, which did not record it. Refit it to label the coefficients, and to stop receiving this warning.
 ```
 
-![](fisheries_files/figure-html/unnamed-chunk-7-1.png)
+![](fisheries_files/figure-html/unnamed-chunk-7-1.png) \# Works cited
+
+Rabosky, Daniel L., Jonathan Chang, Pascal O. Title, et al. 2018. “An
+Inverse Latitudinal Gradient in Speciation Rate for Marine Fishes.”
+*Nature* 559 (7714): 392–95.
+<https://doi.org/10.1038/s41586-018-0273-1>.
+
+Then, Amy Y, John M Hoenig, Norman G Hall, and David A Hewitt. 2015.
+“Evaluating the Predictive Performance of Empirical Estimators of
+Natural Mortality Rate Using Information on over 200 Fish Species.”
+*ICES Journal of Marine Science* 72 (1): 82–92.
+<https://doi.org/10.1093/icesjms/fsu136>.
+
+Thorson, James T. 2024. “Trees for Fishes: The Neglected Role for
+Phylogenetic Comparative Methods in Fisheries Science.” *Fish and
+Fisheries* 25 (1): 168–79. <https://doi.org/10.1111/faf.12800>.
