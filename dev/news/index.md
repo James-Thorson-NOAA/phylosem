@@ -36,6 +36,8 @@
 - Adding use_REML option, which is TRUE by default to match previous use
   of REML for BM models, but was previously FALSE for OU models (so no
   perfect match for backwards compatibility).
+- Add nested.Rmd vignette, and continue to expand test-within_tips.R
+  tests
 
 ## phylosem 1.1.4
 

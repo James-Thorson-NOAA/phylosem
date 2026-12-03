@@ -6,8 +6,9 @@ articles:
   web_only/demonstration: web_only/demonstration.html
   web_only/fisheries: web_only/fisheries.html
   model-description: model-description.html
+  web_only/nested: web_only/nested.html
   web_only/phylopath: web_only/phylopath.html
-last_built: 2026-12-03T08:39Z
+last_built: 2026-12-03T10:07Z
 urls:
   reference: https://james-thorson-noaa.github.io/phylosem/reference
   article: https://james-thorson-noaa.github.io/phylosem/articles

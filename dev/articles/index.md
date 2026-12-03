@@ -12,3 +12,5 @@
   \`phylopath\`](https://james-thorson-noaa.github.io/phylosem/dev/articles/web_only/phylopath.md):
 - [Phylogenetic comparative methods in fisheries
   science](https://james-thorson-noaa.github.io/phylosem/dev/articles/web_only/fisheries.md):
+- [Nested regression in phylogenetic comparative
+  methods](https://james-thorson-noaa.github.io/phylosem/dev/articles/web_only/nested.md):
