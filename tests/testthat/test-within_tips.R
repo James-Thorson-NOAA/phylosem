@@ -79,7 +79,8 @@ test_that("gislason-2010 collapses to linear model when expected ", {
     data_labels = tree$tip.label,
     sem = sem,
     tree = tree,
-    within_tips = within_tips,
+    estimate_xbar = character(),
+    within_tips = within_tips
   )
 
   # Equivalent linear model
