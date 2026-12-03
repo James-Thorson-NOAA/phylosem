@@ -40,6 +40,7 @@
   tests  
 - add test-natural-mortality.R test, which replicates the Thorson et
   al. 2023 F&F paper
+- Add leaf_traits dataset
 
 ## phylosem 1.1.4
 

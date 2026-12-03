@@ -133,6 +133,8 @@ Data sets used for illustration and testing.
   : Fisheries natural mortality at length example
 - [`fishtree_phylo`](https://james-thorson-noaa.github.io/phylosem/dev/reference/fishtree_phylo.md)
   : Phylogenetic tree for fishes
+- [`leaf_traits`](https://james-thorson-noaa.github.io/phylosem/dev/reference/leaf_traits.md)
+  : Leaf traits
 
 # Articles
 
