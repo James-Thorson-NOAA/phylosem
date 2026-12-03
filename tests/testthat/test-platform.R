@@ -2,7 +2,7 @@
 
 context("Testing cross platform and R version compatibility")
 
-# Eastern Bering Sea pollcok
+# rhinogrades
 test_that("phylosem example is working ", {
   #skip_on_ci()
   data(rhino, rhino_tree, package="phylopath")

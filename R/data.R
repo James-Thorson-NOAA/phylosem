@@ -25,3 +25,15 @@ NULL
 #' @keywords data
 NULL
 
+#' Phylogenetic tree for fishes
+#'
+#' Fish phylogeny extracted from package \code{fishtree} using
+#' \code{fishtree::fishtree_complete_phylogeny()[[1]]}, which
+#' we save to future-proof our integrated test
+#'
+#' @name fishtree_phylo
+#' @docType data
+#' @usage data(fishtree_phylo)
+#' @keywords data
+NULL
+
