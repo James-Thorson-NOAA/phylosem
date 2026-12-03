@@ -145,8 +145,8 @@ MCMC = tmbstan( psem0$obj, init = "last.par.best" )
 #> 
 #> SAMPLING FOR MODEL 'tmb_generic' NOW (CHAIN 1).
 #> Chain 1: 
-#> Chain 1: Gradient evaluation took 0.000206 seconds
-#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 2.06 seconds.
+#> Chain 1: Gradient evaluation took 0.000238 seconds
+#> Chain 1: 1000 transitions using 10 leapfrog steps per transition would take 2.38 seconds.
 #> Chain 1: Adjust your expectations accordingly!
 #> Chain 1: 
 #> Chain 1: 
@@ -163,15 +163,15 @@ MCMC = tmbstan( psem0$obj, init = "last.par.best" )
 #> Chain 1: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 1: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 1: 
-#> Chain 1:  Elapsed Time: 30.931 seconds (Warm-up)
-#> Chain 1:                29.416 seconds (Sampling)
-#> Chain 1:                60.347 seconds (Total)
+#> Chain 1:  Elapsed Time: 34.254 seconds (Warm-up)
+#> Chain 1:                32.008 seconds (Sampling)
+#> Chain 1:                66.262 seconds (Total)
 #> Chain 1: 
 #> 
 #> SAMPLING FOR MODEL 'tmb_generic' NOW (CHAIN 2).
 #> Chain 2: 
-#> Chain 2: Gradient evaluation took 0.000129 seconds
-#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 1.29 seconds.
+#> Chain 2: Gradient evaluation took 0.000125 seconds
+#> Chain 2: 1000 transitions using 10 leapfrog steps per transition would take 1.25 seconds.
 #> Chain 2: Adjust your expectations accordingly!
 #> Chain 2: 
 #> Chain 2: 
@@ -188,15 +188,15 @@ MCMC = tmbstan( psem0$obj, init = "last.par.best" )
 #> Chain 2: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 2: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 2: 
-#> Chain 2:  Elapsed Time: 28.958 seconds (Warm-up)
-#> Chain 2:                22.809 seconds (Sampling)
-#> Chain 2:                51.767 seconds (Total)
+#> Chain 2:  Elapsed Time: 31.54 seconds (Warm-up)
+#> Chain 2:                24.534 seconds (Sampling)
+#> Chain 2:                56.074 seconds (Total)
 #> Chain 2: 
 #> 
 #> SAMPLING FOR MODEL 'tmb_generic' NOW (CHAIN 3).
 #> Chain 3: 
-#> Chain 3: Gradient evaluation took 0.000136 seconds
-#> Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 1.36 seconds.
+#> Chain 3: Gradient evaluation took 0.000135 seconds
+#> Chain 3: 1000 transitions using 10 leapfrog steps per transition would take 1.35 seconds.
 #> Chain 3: Adjust your expectations accordingly!
 #> Chain 3: 
 #> Chain 3: 
@@ -213,15 +213,15 @@ MCMC = tmbstan( psem0$obj, init = "last.par.best" )
 #> Chain 3: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 3: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 3: 
-#> Chain 3:  Elapsed Time: 29.987 seconds (Warm-up)
-#> Chain 3:                28.172 seconds (Sampling)
-#> Chain 3:                58.159 seconds (Total)
+#> Chain 3:  Elapsed Time: 32.356 seconds (Warm-up)
+#> Chain 3:                30.316 seconds (Sampling)
+#> Chain 3:                62.672 seconds (Total)
 #> Chain 3: 
 #> 
 #> SAMPLING FOR MODEL 'tmb_generic' NOW (CHAIN 4).
 #> Chain 4: 
-#> Chain 4: Gradient evaluation took 0.000119 seconds
-#> Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 1.19 seconds.
+#> Chain 4: Gradient evaluation took 0.000122 seconds
+#> Chain 4: 1000 transitions using 10 leapfrog steps per transition would take 1.22 seconds.
 #> Chain 4: Adjust your expectations accordingly!
 #> Chain 4: 
 #> Chain 4: 
@@ -238,9 +238,9 @@ MCMC = tmbstan( psem0$obj, init = "last.par.best" )
 #> Chain 4: Iteration: 1800 / 2000 [ 90%]  (Sampling)
 #> Chain 4: Iteration: 2000 / 2000 [100%]  (Sampling)
 #> Chain 4: 
-#> Chain 4:  Elapsed Time: 28.468 seconds (Warm-up)
-#> Chain 4:                27.112 seconds (Sampling)
-#> Chain 4:                55.58 seconds (Total)
+#> Chain 4:  Elapsed Time: 31 seconds (Warm-up)
+#> Chain 4:                29.228 seconds (Sampling)
+#> Chain 4:                60.228 seconds (Total)
 #> Chain 4:
 ```
 
