@@ -16,6 +16,7 @@ phylosem_control(
   getsd = TRUE,
   quiet = FALSE,
   run_model = TRUE,
+  use_REML = TRUE,
   getJointPrecision = FALSE,
   profile = c(),
   tmb_inputs = NULL
@@ -66,6 +67,14 @@ phylosem_control(
   Boolean indicating whether to estimate parameters (the default), or
   instead to return the model inputs and compiled TMB object without
   running;
+
+- use_REML:
+
+  Boolean indicating whether to use Restricted Maximum Likelihood (REML)
+  estimation, i.e., treate xbar_j as a random effect. phylosem prior to
+  release 2.0.0 always used REML, so the default is TRUE to maintain
+  backwards consistency. Using REML will mitigate one (small) source of
+  bias in estimated variance parameters.
 
 - getJointPrecision:
 

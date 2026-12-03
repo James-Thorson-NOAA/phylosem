@@ -124,11 +124,11 @@ psem_best = psem_grid[[as.numeric(rownames(Grid[1,]))]]
 |:------|:-------|:------|---------:|
 | FALSE | TRUE   | TRUE  | 1552.940 |
 | FALSE | TRUE   | FALSE | 1553.164 |
-| TRUE  | TRUE   | TRUE  | 1559.502 |
-| TRUE  | FALSE  | TRUE  | 1561.424 |
-| TRUE  | TRUE   | FALSE | 1563.372 |
+| TRUE  | TRUE   | TRUE  | 1554.246 |
+| TRUE  | TRUE   | FALSE | 1554.591 |
+| TRUE  | FALSE  | TRUE  | 1563.338 |
 | FALSE | FALSE  | TRUE  | 1643.863 |
-| TRUE  | FALSE  | FALSE | 1717.509 |
+| TRUE  | FALSE  | FALSE | 1726.400 |
 | FALSE | FALSE  | FALSE | 2358.137 |
 
 | Path                  | VarName           | Estimate | StdErr | t.value | p.value |

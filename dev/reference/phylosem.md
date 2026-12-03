@@ -104,7 +104,7 @@ phylosem(
   relationships among traits. The default
   `estimate_xbar = colnames(data)` estimates the mean for every column.
   If you want to have no `xbar` parameters, use
-  `estimate_xbar = vector()`. Specifying codeestimate_xbar = NULL
+  `estimate_xbar = character()`. Specifying codeestimate_xbar = NULL
   estimates the mean for every column with at least one non-NA
   observation, and is appropriate for phylogenetic factor analysis.
 
@@ -281,7 +281,8 @@ psem = phylosem( sem = model, data = dat, tree = tree )
 #> List of estimated fixed and random effects:
 #>   Coefficient_name Number_of_coefficients   Type
 #> 1           beta_z                      9  Fixed
-#> 2             x_vj                    495 Random
+#> 2             x_vj                    490 Random
+#> 3           xbar_j                      5 Random
 #> Running nlminb_loop #1
 #> Running newton_loop #1
 #> Running sdreport

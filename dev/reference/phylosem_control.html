@@ -61,6 +61,7 @@ the format of this input is likely to change more rapidly than that of
 <span>  getsd <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  quiet <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  run_model <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  use_REML <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  getJointPrecision <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  profile <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  tmb_inputs <span class="op">=</span> <span class="cn">NULL</span></span>
@@ -107,6 +108,14 @@ allowed. Passed to `control` in <code><a href="https://rdrr.io/r/stats/nlminb.ht
 <dt id="arg-run-model">run_model<a class="anchor" aria-label="anchor" href="#arg-run-model"></a></dt>
 <dd><p>Boolean indicating whether to estimate parameters (the default), or
 instead to return the model inputs and compiled TMB object without running;</p></dd>
+
+
+<dt id="arg-use-reml">use_REML<a class="anchor" aria-label="anchor" href="#arg-use-reml"></a></dt>
+<dd><p>Boolean indicating whether to use Restricted Maximum Likelihood (REML)
+estimation, i.e., treate xbar_j as a random effect.  phylosem prior to release
+2.0.0 always used REML, so the default is TRUE to maintain backwards
+consistency.  Using REML will mitigate one (small) source of bias in
+estimated variance parameters.</p></dd>
 
 
 <dt id="arg-getjointprecision">getJointPrecision<a class="anchor" aria-label="anchor" href="#arg-getjointprecision"></a></dt>
