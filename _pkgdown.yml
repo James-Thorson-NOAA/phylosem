@@ -13,6 +13,7 @@ articles:
   - web_only/comparison
   - web_only/phylopath
   - web_only/fisheries
+  - web_only/nested
 
 reference:
 - title: internal
