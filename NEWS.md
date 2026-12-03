@@ -27,6 +27,7 @@
   but was previously FALSE for OU models (so no perfect match for backwards compatibility).
 * Add nested.Rmd vignette, and continue to expand test-within_tips.R tests  
 * add test-natural-mortality.R test, which replicates the Thorson et al. 2023 F&F paper
+* Add leaf_traits dataset
 
 # phylosem 1.1.4
 * removing `checkDepPackageVersion(dep_pkg="Matrix", this_pkg="TMB")` from `.onLoad()`

@@ -37,3 +37,16 @@ NULL
 #' @keywords data
 NULL
 
+#' Leaf traits
+#'
+#' Leaf trait data used to demonstrate phylosem in
+#' \doi{10.1111/jeb.14234}, which includes an angiosperm
+#' phylogeny and GLOBNET leaf-trait measurements from
+#' \doi{10.1111/ele.12542}
+#'
+#' @name leaf_traits
+#' @docType data
+#' @usage data(leaf_traits)
+#' @keywords data
+NULL
+
