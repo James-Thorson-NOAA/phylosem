@@ -2,17 +2,21 @@
 library(phylosem)
 library(ape)
 
-Data_scaled = read.csv("C:/Users/jtuth/Desktop/Work/AFSC/2022-09 -- Leaf traits/GLOPNET_species_data.csv")
-tree <- read.tree(file = "C:/Users/jtuth/Desktop/Work/AFSC/2022-09 -- Leaf traits/time_tree.tre")
-leaf_traits = list(
-
-)
+#Data_scaled = read.csv("C:/Users/jtuth/Desktop/Work/AFSC/2022-09 -- Leaf traits/GLOPNET_species_data.csv")
+#tree <- read.tree(file = "C:/Users/jtuth/Desktop/Work/AFSC/2022-09 -- Leaf traits/time_tree.tre")
+#leaf_traits = list(
+#
+#)
+data( leaf_traits )
 
 #rownames(Data_scaled) = Data_scaled$species
 
-species_to_keep = intersect( Data_scaled$species, tree$tip.label )
-tree = keep.tip( tree, species_to_keep )
-Data_scaled = Data_scaled[ match(species_to_keep,Data_scaled$species), ]
+species_to_keep = intersect(
+  leaf_traits$GLOPNET_species_data$species,
+  leaf_traits$time_tree$tip.label
+)
+time_tree = keep.tip( leaf_traits$time_tree, species_to_keep )
+data = leaf_traits$GLOPNET_species_data[ match(species_to_keep,leaf_traits$GLOPNET_species_data$species), ]
 
 # phylosem
 model_1 = "
@@ -59,28 +63,31 @@ model_3 = "
 "
 
 P1 = phylosem(
-  data = Data_scaled[,c("Amass","Nmass","LMA","LL")],
+  data = data[,c("Amass","Nmass","LMA","LL")],
+  data_labels = data$species,
   sem = model_1,
-  tree = tree,
+  tree = time_tree,
   control = phylosem_control(
     getsd = FALSE
   )
 )
 
 P2 = phylosem(
-  data = Data_scaled[,c("Amass","Nmass","LMA","LL")],
+  data = data[,c("Amass","Nmass","LMA","LL")],
+  data_labels = data$species,
   sem = model_2,
-  tree = tree,
+  tree = time_tree,
   control = phylosem_control(
     getsd = FALSE
   )
 )
 
 P3 = phylosem(
-  data = cbind( "LV"=NA_real_, Data_scaled[,c("Amass","Nmass","LMA","LL")]) ,
+  data = cbind( "LV"=NA_real_, data[,c("Amass","Nmass","LMA","LL")]) ,
+  data_labels = data$species,
   sem = model_3,
   estimate_xbar = c("Amass","Nmass","LMA","LL"),
-  tree = tree,
+  tree = time_tree,
   control = phylosem_control(
     getsd = FALSE
   )
