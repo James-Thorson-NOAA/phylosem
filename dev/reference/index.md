@@ -76,3 +76,5 @@ Data sets used for illustration and testing.
   : Fisheries natural mortality example
 - [`gislason_2010`](https://james-thorson-noaa.github.io/phylosem/dev/reference/gislason_2010.md)
   : Fisheries natural mortality at length example
+- [`fishtree_phylo`](https://james-thorson-noaa.github.io/phylosem/dev/reference/fishtree_phylo.md)
+  : Phylogenetic tree for fishes
