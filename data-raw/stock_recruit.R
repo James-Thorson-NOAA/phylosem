@@ -66,11 +66,11 @@ tree = ape::as.phylo( ~class/order/family/genus/species, data=fishtable, collaps
 tree$edge.length = rep(1,nrow(tree$edge))
 tree = collapse.singles(tree)
 tree = root(tree, node=ape::Ntip(tree)+1 )
-taxonomic_tree = keep.tip( tree, tip = sr_data$scientific_name )
 
 #
 stock_recruit = list(
-  taxonomic_tree = taxonomic_tree,
+  taxonomic_tree = tree,
   sr_data = sr_data
 )
 usethis::use_data( stock_recruit )
+# taxonomic_tree = keep.tip( tree, tip = sr_data$scientific_name )
