@@ -6,6 +6,7 @@ test_that("leaf-traits analysis is stable ", {
 
   library(ape)
   data( leaf_traits )
+  # load( R'(C:\Users\jtuth\Documents\GitHub\phylosem\data\leaf_traits.rda)' )
 
   species_to_keep = intersect(
     leaf_traits$GLOPNET_species_data$species,
