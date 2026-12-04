@@ -41,6 +41,8 @@
 - add test-natural-mortality.R test, which replicates the Thorson et
   al. 2023 F&F paper
 - Add leaf_traits dataset, and add test-leaf-traits.R tests
+- add stock_recruit dataset, and add “within_tips (beverton_holt) using
+  stock_recruit” test
 
 ## phylosem 1.1.4
 
