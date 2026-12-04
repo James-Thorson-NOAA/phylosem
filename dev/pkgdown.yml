@@ -8,7 +8,7 @@ articles:
   model-description: model-description.html
   web_only/nested: web_only/nested.html
   web_only/phylopath: web_only/phylopath.html
-last_built: 2026-12-04T08:18Z
+last_built: 2026-12-04T08:28Z
 urls:
   reference: https://james-thorson-noaa.github.io/phylosem/reference
   article: https://james-thorson-noaa.github.io/phylosem/articles
