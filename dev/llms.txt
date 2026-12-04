@@ -135,6 +135,8 @@ Data sets used for illustration and testing.
   : Phylogenetic tree for fishes
 - [`leaf_traits`](https://james-thorson-noaa.github.io/phylosem/dev/reference/leaf_traits.md)
   : Leaf traits
+- [`stock_recruit`](https://james-thorson-noaa.github.io/phylosem/dev/reference/stock_recruit.md)
+  : Stock recruit data
 
 # Articles
 
