@@ -14,7 +14,6 @@ beverton_holt(
   S_column = "S",
   SPRF0_column = "SPRF0",
   M_column = "M",
-  form = c("MLER", "MAER"),
   SD_logb = NA
 )
 ```
@@ -48,11 +47,6 @@ beverton_holt(
 
   character matching a column of `data`, providing annual adult natural
   mortality rate (typically constant for all rows)
-
-- form:
-
-  whether phi represents maximum lifetime or maximum annual excess
-  replacement
 
 - SD_logb:
 

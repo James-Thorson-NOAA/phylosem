@@ -65,7 +65,12 @@ the format of this input is likely to change more rapidly than that of
 <span>  use_REML <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  getJointPrecision <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  profile <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">)</span>,</span>
-<span>  tmb_inputs <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  beverton_holt_variation <span class="op">=</span> <span class="cn">FALSE</span>,</span>
+<span>  beverton_holt_form <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"MLER"</span>, <span class="st">"MAER"</span><span class="op">)</span>,</span>
+<span>  data <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  parameters <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  random <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  map <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -129,9 +134,30 @@ to <code><a href="https://rdrr.io/pkg/TMB/man/sdreport.html" class="external-lin
 appended to random with Laplace approximation disabled).</p></dd>
 
 
-<dt id="arg-tmb-inputs">tmb_inputs<a class="anchor" aria-label="anchor" href="#arg-tmb-inputs"></a></dt>
-<dd><p>optional tagged list that overrides the default constructor
-for TMB inputs (use at your own risk)</p></dd>
+<dt id="arg-beverton-holt-variation">beverton_holt_variation<a class="anchor" aria-label="anchor" href="#arg-beverton-holt-variation"></a></dt>
+<dd><p>when supplying <code><a href="beverton_holt.html">beverton_holt</a></code> to <code>within_tips</code>,
+whether to include variation among stocks within species in phi</p></dd>
+
+
+<dt id="arg-beverton-holt-form">beverton_holt_form<a class="anchor" aria-label="anchor" href="#arg-beverton-holt-form"></a></dt>
+<dd><p>when supplying <code><a href="beverton_holt.html">beverton_holt</a></code> to <code>within_tips</code>,
+whether phi represents maximum lifetime or maximum annual excess replacement</p></dd>
+
+
+<dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
+<dd><p>optional <code>data</code> that replaces <code>tmb_list$data</code></p></dd>
+
+
+<dt id="arg-parameters">parameters<a class="anchor" aria-label="anchor" href="#arg-parameters"></a></dt>
+<dd><p>optional <code>parameters</code> that replaces <code>tmb_list$parameters</code></p></dd>
+
+
+<dt id="arg-random">random<a class="anchor" aria-label="anchor" href="#arg-random"></a></dt>
+<dd><p>optional <code>random</code> that replaces <code>tmb_list$random</code></p></dd>
+
+
+<dt id="arg-map">map<a class="anchor" aria-label="anchor" href="#arg-map"></a></dt>
+<dd><p>optional <code>map</code> that replaces <code>tmb_list$map</code></p></dd>
 
 </dl></div>
     <div class="section level2">

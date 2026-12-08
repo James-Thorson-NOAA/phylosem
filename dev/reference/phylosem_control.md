@@ -19,7 +19,12 @@ phylosem_control(
   use_REML = TRUE,
   getJointPrecision = FALSE,
   profile = c(),
-  tmb_inputs = NULL
+  beverton_holt_variation = FALSE,
+  beverton_holt_form = c("MLER", "MAER"),
+  data = NULL,
+  parameters = NULL,
+  random = NULL,
+  map = NULL
 )
 ```
 
@@ -86,10 +91,35 @@ phylosem_control(
   Parameters to profile out of the likelihood (this subset will be
   appended to random with Laplace approximation disabled).
 
-- tmb_inputs:
+- beverton_holt_variation:
 
-  optional tagged list that overrides the default constructor for TMB
-  inputs (use at your own risk)
+  when supplying
+  [`beverton_holt`](https://james-thorson-noaa.github.io/phylosem/dev/reference/beverton_holt.md)
+  to `within_tips`, whether to include variation among stocks within
+  species in phi
+
+- beverton_holt_form:
+
+  when supplying
+  [`beverton_holt`](https://james-thorson-noaa.github.io/phylosem/dev/reference/beverton_holt.md)
+  to `within_tips`, whether phi represents maximum lifetime or maximum
+  annual excess replacement
+
+- data:
+
+  optional `data` that replaces `tmb_list$data`
+
+- parameters:
+
+  optional `parameters` that replaces `tmb_list$parameters`
+
+- random:
+
+  optional `random` that replaces `tmb_list$random`
+
+- map:
+
+  optional `map` that replaces `tmb_list$map`
 
 ## Value
 
