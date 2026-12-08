@@ -141,7 +141,9 @@ test_that("within_tips (beverton_holt) using stock_recruit  ", {
     within_tips = within_tips,
     control = phylosem_control(
       getsd = FALSE,
-      newton_loops = 0
+      newton_loops = 0,
+      #random = c("phi_p", "x_vj", "xbar_j", "logb_p"),
+      beverton_holt_variation = TRUE
     )
   )
 

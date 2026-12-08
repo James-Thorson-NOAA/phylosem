@@ -11,7 +11,6 @@ beverton_holt(
   S_column = "S",
   SPRF0_column = "SPRF0",
   M_column = "M",
-  form = c("MLER", "MAER"),
   SD_logb = NA
 )
 }
@@ -32,9 +31,6 @@ and \code{spawners} (typically constant for all rows)}
 
 \item{M_column}{character matching a column of \code{data}, providing
 annual adult natural mortality rate (typically constant for all rows)}
-
-\item{form}{whether phi represents maximum lifetime or maximum annual
-excess replacement}
 
 \item{SD_logb}{the SD for a normally distributed penalty on curvature parameter
 for the Beverton-Holt function (NA ignores such a penalty)}

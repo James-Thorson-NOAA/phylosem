@@ -16,7 +16,12 @@ phylosem_control(
   use_REML = TRUE,
   getJointPrecision = FALSE,
   profile = c(),
-  tmb_inputs = NULL
+  beverton_holt_variation = FALSE,
+  beverton_holt_form = c("MLER", "MAER"),
+  data = NULL,
+  parameters = NULL,
+  random = NULL,
+  map = NULL
 )
 }
 \arguments{
@@ -54,8 +59,19 @@ to \code{\link[TMB]{sdreport}}.}
 \item{profile}{Parameters to profile out of the likelihood (this subset will be
 appended to random with Laplace approximation disabled).}
 
-\item{tmb_inputs}{optional tagged list that overrides the default constructor
-for TMB inputs (use at your own risk)}
+\item{beverton_holt_variation}{when supplying \code{\link{beverton_holt}} to \code{within_tips},
+whether to include variation among stocks within species in phi}
+
+\item{beverton_holt_form}{when supplying \code{\link{beverton_holt}} to \code{within_tips},
+whether phi represents maximum lifetime or maximum annual excess replacement}
+
+\item{data}{optional \code{data} that replaces \code{tmb_list$data}}
+
+\item{parameters}{optional \code{parameters} that replaces \code{tmb_list$parameters}}
+
+\item{random}{optional \code{random} that replaces \code{tmb_list$random}}
+
+\item{map}{optional \code{map} that replaces \code{tmb_list$map}}
 }
 \value{
 An S3 object of class "phylosem_control" that specifies detailed model settings,

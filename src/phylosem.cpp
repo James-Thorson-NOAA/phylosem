@@ -272,6 +272,7 @@ Type objective_function<Type>::operator() ()
       x_vj(vroot,j) = xbar_j(j);
     }
   }
+
   // Distribution of OU evolution -- Edges
   for(int e=0; e<n_e; e++){ // PARALLEL_REGION
     vchild = edge_ez(e,1);
@@ -415,12 +416,14 @@ Type objective_function<Type>::operator() ()
   int n_p = logsigmaR_p.size();   // Number of populations
   if( n_p > 0 ){
     // Extra data
-    DATA_INTEGER( j_phi );  // R-index for column of phi
-    DATA_IVECTOR( v_k );    // R-index for vertex for each SR sample
-    DATA_IVECTOR( p_k );    // R-index for population for each SR sample
+    DATA_INTEGER( j_phi );  // C-index for column of phi
+    DATA_IVECTOR( v_p );    // C-index for vertex for each population
+    DATA_IVECTOR( p_k );    // C-index for population for each SR sample
     DATA_MATRIX( W_kz ); // W_kz.col(0)=R;   W_kz.col(1)=S;   W_kz.col(2)=SPRF0;   W_kz.col(3)=M
-    DATA_IVECTOR( form_k ); // 1: MLER;   2: MAER
+    DATA_STRING( beverton_holt_form ); // "MLER" or "MAER"
     DATA_MATRIX( options_pz );  // options_pz(p,0) = SD_logb
+    PARAMETER_VECTOR( phi_p );
+    PARAMETER_VECTOR( logsigma_phi );
     int n_k = W_kz.rows();   // Number of SR samples
 
     // convert to slope at the origin and steepness
@@ -429,31 +432,43 @@ Type objective_function<Type>::operator() ()
     vector<Type> h_k( n_k );
     Type exp_phi;
     for( int k=0; k < n_k; k++ ){
-      exp_phi = exp(x_vj( v_k(k)-1, j_phi-1 ));
-      if( form_k(k) == 1 ){
+      // Within-species variation in phi
+      if( phi_p.size() > 0 ){
+        exp_phi = exp( phi_p(p_k(k)) );
+      }else{
+        exp_phi = exp( x_vj(v_p(p_k(k)), j_phi ));
+      }
+      // whether phi is annual or lifetime value
+      if( beverton_holt_form == "MLER" ){
         MLRR_k(k) = 1.0 + exp_phi;
       }else{
-        MLRR_k(k) = 1.0 + exp_phi / (1.0 - exp(-1.0 * W_kz(k,3)));
+        MLRR_k(k) = 1.0 + exp_phi / (1.0 - exp(-W_kz(k,3)));
       }
       loga_k(k) = log( MLRR_k(k) / W_kz(k,2) );
       h_k(k) = MLRR_k(k) / (4.0 + MLRR_k(k));
     }
 
+    // likelihood for Beverton-Holt function
     vector<Type> jnll_k( n_k );
     vector<Type> logmu_k( n_k );
     vector<Type> sigmaR_p = exp(logsigmaR_p);
     vector<Type> b_p = exp(logb_p);
     for( int k=0; k < n_k; k++ ){
-      logmu_k(k) = loga_k(k) + log( W_kz(k,1) / (1.0 + W_kz(k,1) / b_p(p_k(k)-1) ) );
-      jnll_k(k) = -dnorm( log(W_kz(k,0)), logmu_k(k), sigmaR_p(p_k(k)-1), true );
+      logmu_k(k) = loga_k(k) + log( W_kz(k,1) / (1.0 + W_kz(k,1) / b_p(p_k(k)) ) );
+      jnll_k(k) = -dnorm( log(W_kz(k,0)), logmu_k(k), sigmaR_p(p_k(k)), true );
     }
     jnll += jnll_k.sum();
-    // Include dnorm(logb, 0, 10) penalty to match Thorson 2020
+
+    // Additional population-level terms
     for( int p=0; p < n_p; p++ ){
+      // Include dnorm(logb, 0, 10) penalty to match Thorson 2020
       if( R_FINITE(asDouble(options_pz(p,0))) ){
         if( options_pz(p,0) > 0.0 ){
           jnll -= dnorm( logb_p(p), Type(0.0), options_pz(p,0), true);
         }
+      }
+      if( phi_p.size() > 0 ){
+        jnll -= dnorm( phi_p(p), x_vj(v_p(p),j_phi), exp(logsigma_phi(0)), true );
       }
     }
     REPORT( logmu_k );
@@ -467,11 +482,11 @@ Type objective_function<Type>::operator() ()
   PARAMETER_VECTOR( gamma_m );
   if( logsigmaY_q.size() > 0 ){
     DATA_IVECTOR( varies_m );
-    DATA_IVECTOR( j_m );     // R-index
-    DATA_IVECTOR( v_l );     // R-index
+    DATA_IVECTOR( j_m );     // C-index
+    DATA_IVECTOR( v_l );     // C-index
     DATA_MATRIX( X_lm );
     DATA_VECTOR( y_l );
-    DATA_IVECTOR( q_l );     // R-index
+    DATA_IVECTOR( q_l );     // C-index
 
     // globals
     int n_l = X_lm.rows();
@@ -485,11 +500,11 @@ Type objective_function<Type>::operator() ()
     for( int l=0; l < n_l; l++ ){
     for( int m=0; m < n_m; m++ ){
       if( varies_m(m) == 1 ){
-        mu_l(l) += x_vj( v_l(l)-1, j_m(m)-1 ) * X_lm(l,m);
+        mu_l(l) += x_vj( v_l(l), j_m(m) ) * X_lm(l,m);
       }else{
         mu_l(l) += gamma_m(m) * X_lm(l,m);
       }
-      jnll_l(l) = -dnorm( y_l(l), mu_l(l), sigmaY_q(q_l(l)-1), true );
+      jnll_l(l) = -dnorm( y_l(l), mu_l(l), sigmaY_q(q_l(l)), true );
     }}
     jnll += jnll_l.sum();
     REPORT( mu_l );
