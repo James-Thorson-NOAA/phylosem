@@ -31,6 +31,7 @@ the modeled variables.
 
 # Load packages
 library(phylosem)
+library(ggplot2)
 
 # load tree
 data( "fishtree_phylo" )
@@ -155,7 +156,8 @@ output.
 
 # Plot path diagram
 my_fitted_DAG = as_fitted_DAG(psem_best)
-plot(my_fitted_DAG, type="color")
+plot(my_fitted_DAG, type="color") + 
+  coord_cartesian(clip = "off")
 #> Warning: Cannot determine which variables of this model are binary, so the scale of its coefficients is unknown.
 #>   Paths into a binary variable are log odds ratios, while paths into a continuous variable are standardized regression coefficients.
 #> ℹ This model was fitted by a version of phylopath older than 1.4.0, which did not record it. Refit it to label the coefficients, and to stop receiving this warning.

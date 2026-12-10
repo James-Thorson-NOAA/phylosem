@@ -99,6 +99,7 @@ and provide convenient names for the modeled variables.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Load packages</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://james-thorson-noaa.github.io/phylosem/">phylosem</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://ggplot2.tidyverse.org" class="external-link">ggplot2</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># load tree</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span> <span class="st">"fishtree_phylo"</span> <span class="op">)</span></span>
@@ -360,7 +361,8 @@ post-process output.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Plot path diagram</span></span>
 <span><span class="va">my_fitted_DAG</span> <span class="op">=</span> <span class="fu"><a href="../../reference/as_fitted_DAG.html">as_fitted_DAG</a></span><span class="op">(</span><span class="va">psem_best</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">my_fitted_DAG</span>, type<span class="op">=</span><span class="st">"color"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">my_fitted_DAG</span>, type<span class="op">=</span><span class="st">"color"</span><span class="op">)</span> <span class="op">+</span> </span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/coord_cartesian.html" class="external-link">coord_cartesian</a></span><span class="op">(</span>clip <span class="op">=</span> <span class="st">"off"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning: Cannot determine which variables of this model are binary, so the scale of its coefficients is unknown.</span></span>
 <span><span class="co">#&gt;   Paths into a binary variable are log odds ratios, while paths into a continuous variable are standardized regression coefficients.</span></span>
 <span><span class="co">#&gt; <span style="color: #0000BB;">ℹ</span> This model was fitted by a version of phylopath older than 1.4.0, which did not record it. Refit it to label the coefficients, and to stop receiving this warning.</span></span></code></pre></div>
