@@ -40,6 +40,7 @@ To do so, we first load a phylogeny for fishes saved from package _fishtree_, wh
 ```{r, echo=TRUE, results='hide', message=FALSE, fig.width=6, fig.height=6}
 # Load packages
 library(phylosem)
+library(ggplot2)
 
 # load tree
 data( "fishtree_phylo" )
@@ -130,7 +131,8 @@ Finally, we can convert output to formats from other packages, and use existing 
 ```{r, echo=TRUE, message=FALSE, fig.width=4, fig.height=4}
 # Plot path diagram
 my_fitted_DAG = as_fitted_DAG(psem_best)
-plot(my_fitted_DAG, type="color")
+plot(my_fitted_DAG, type="color") + 
+  coord_cartesian(clip = "off")
 
 # Total, direct, and indirect effects
 total_effect(psem_best)

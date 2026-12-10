@@ -55,7 +55,7 @@ function( object,
     }
 
     # Extract cells of joint covariance including NA for fixed values that are missing
-    xmap_vj = matrix( as.numeric(object$tmb_inputs$map_list$x_vj), ncol = nj, byrow = FALSE )
+    xmap_vj = matrix( as.numeric(object$tmb_inputs$map$x_vj), ncol = nj, byrow = FALSE )
     xmap_j = as.vector(xmap_vj[vi,])
 
     # Indexing
