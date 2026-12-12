@@ -41,7 +41,7 @@
 #'        which is subtracted off of \code{data} prior to evaluating relationships among traits.
 #'        The default \code{estimate_xbar = colnames(data)} estimates the mean for every column.
 #'        If you want to have no \code{xbar} parameters, use \code{estimate_xbar = character()}.
-#'        Specifying code{estimate_xbar = NULL} estimates the mean for every column
+#'        Specifying \code{estimate_xbar = NULL} estimates the mean for every column
 #'        with at least one non-NA observation, and is appropriate for phylogenetic factor analysis.
 #' @param estimate_kappa Boolean indicating whether to estimate a nonlinear scaling of branch
 #'        lengths (a.k.a. the Pagel-kappa term) using additional parameter \code{lnkappa}
@@ -70,6 +70,7 @@
 #'
 #' @importFrom stats AIC na.omit nlminb optimHess plogis pnorm rnorm
 #' @importFrom stats rpois gaussian poisson binomial Gamma coef dnorm pchisq
+#' @importFrom stats model.frame model.matrix model.response
 #' @importFrom checkmate assertNumeric assertCharacter assertSubset assert_class
 #' @importFrom checkmate assertDataFrame assertList assertLogical assertClass
 #' @importFrom ape Ntip node.depth.edgelength rtree reorder.phylo rTraitCont
@@ -543,25 +544,25 @@ function( sem,
   if( any(within_tips_type == "linear") ){
     # Unpack
     within_tips_linear = within_tips[within_tips_type == "linear"]
-    X_list = lapply(within_tips_linear, \(x) x$X )
-    cols <- unique(unlist(lapply(X_list, \(x) colnames(x) )))
+    X_list = lapply(within_tips_linear, function(x) x$X )
+    cols <- unique(unlist(lapply(X_list, function(x) colnames(x) )))
     X_lm <- do.call(
       rbind,
-      lapply( X_list, \(x) expand_matrix(x,cols) )
+      lapply( X_list, function(x) expand_matrix(x,cols) )
     )
     y_l = do.call(
       c,
-      lapply( within_tips_linear, \(x) x$y )
+      lapply( within_tips_linear, function(x) x$y )
     )
     linear_taxon = rep(
-      sapply( within_tips_linear, \(x) x$taxon ),
+      sapply( within_tips_linear, function(x) x$taxon ),
       times = sapply(X_list,nrow)
     )
     v_l = match( linear_taxon, c(tree$tip.label,tree$node.label) )
     if( any(is.na(v_l)) ) stop("some taxon in within_tips does not match tree")
     linear_sigma = factor(do.call(
       c,
-      lapply( within_tips_linear, \(x) x$sigma_name )
+      lapply( within_tips_linear, function(x) x$sigma_name )
     ))
     q_l = rep( as.numeric(linear_sigma), times = sapply(X_list,nrow) )
     j_m = match( colnames(X_lm), colnames(data) )

@@ -4,7 +4,12 @@
 #' Data used to demonstrate phylogenetic comparative methods for fisheries science. 
 #' Specifically a copy of the Then et al. database \doi{10.1093/icesjms/fsu136} 
 #' using file "Mlifehist_ver1.0.csv" accessed from 
-#' \url{https://www.vims.edu/research/departments/fisheries/programs/mort_db/}
+#' \code{https://www.vims.edu/research/departments/fisheries/programs/mort_db/}
+#'
+#' @source Then, A.Y., Hoenig, J.M., Hall, N.G., and Hewitt, D.A. (2015).
+#'   Evaluating the predictive performance of empirical estimators of natural
+#'   mortality rate using information on over 200 fish species.
+#'   ICES Journal of Marine Science 72(1): 82-92. \doi{10.1093/icesjms/fsu136}
 #'
 #' @name Mlifehist_ver1_0
 #' @docType data
@@ -54,7 +59,7 @@ NULL
 #'
 #' Records of stock and recruitment from sequential population models
 #' for fishes compiled by Myers et al. 1995
-#' \url{https://publications.gc.ca/pub?id=9.573857&sl=0}
+#' \url{https://publications.gc.ca/site/eng/9.573857/publication.html}
 #' and a taxonomic tree that includes all fishes in
 #' \code{rfishbase::load_taxa()} using release 5.0.3
 #'

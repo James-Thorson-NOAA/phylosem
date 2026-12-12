@@ -72,7 +72,7 @@ lengths (a.k.a. the Pagel-kappa term) using additional parameter \code{lnkappa}}
 which is subtracted off of \code{data} prior to evaluating relationships among traits.
 The default \code{estimate_xbar = colnames(data)} estimates the mean for every column.
 If you want to have no \code{xbar} parameters, use \code{estimate_xbar = character()}.
-Specifying code{estimate_xbar = NULL} estimates the mean for every column
+Specifying \code{estimate_xbar = NULL} estimates the mean for every column
 with at least one non-NA observation, and is appropriate for phylogenetic factor analysis.}
 
 \item{within_tips}{Optional list containing output from \code{\link{beverton_holt}}, or other future options,

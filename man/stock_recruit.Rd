@@ -10,7 +10,7 @@ data(stock_recruit)
 \description{
 Records of stock and recruitment from sequential population models
 for fishes compiled by Myers et al. 1995
-\url{https://publications.gc.ca/pub?id=9.573857&sl=0}
+\url{https://publications.gc.ca/site/eng/9.573857/publication.html}
 and a taxonomic tree that includes all fishes in
 \code{rfishbase::load_taxa()} using release 5.0.3
 }
