@@ -11,7 +11,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/James-Thorson-NOAA/phylosem/blob/2.0.0/inst/CITATION)
+[`inst/CITATION`](https://github.com/James-Thorson-NOAA/phylosem/blob/dev/inst/CITATION)
 
 Thorson, J. T., Maureaud, A. A., Frelat, R., Mérigot, B., Bigman, J. S.,
 Friedman, S. T., Palomares, M. L. D., Pinsky, M. L., Price, S. A., &
