@@ -104,7 +104,7 @@ phylosem(
   relationships among traits. The default
   `estimate_xbar = colnames(data)` estimates the mean for every column.
   If you want to have no `xbar` parameters, use
-  `estimate_xbar = character()`. Specifying codeestimate_xbar = NULL
+  `estimate_xbar = character()`. Specifying `estimate_xbar = NULL`
   estimates the mean for every column with at least one non-NA
   observation, and is appropriate for phylogenetic factor analysis.
 
