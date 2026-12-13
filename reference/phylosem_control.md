@@ -16,7 +16,15 @@ phylosem_control(
   getsd = TRUE,
   quiet = FALSE,
   run_model = TRUE,
-  getJointPrecision = FALSE
+  use_REML = TRUE,
+  getJointPrecision = FALSE,
+  profile = c(),
+  beverton_holt_variation = FALSE,
+  beverton_holt_form = c("MLER", "MAER"),
+  data = NULL,
+  parameters = NULL,
+  random = NULL,
+  map = NULL
 )
 ```
 
@@ -65,10 +73,53 @@ phylosem_control(
   instead to return the model inputs and compiled TMB object without
   running;
 
+- use_REML:
+
+  Boolean indicating whether to use Restricted Maximum Likelihood (REML)
+  estimation, i.e., treate xbar_j as a random effect. phylosem prior to
+  release 2.0.0 always used REML, so the default is TRUE to maintain
+  backwards consistency. Using REML will mitigate one (small) source of
+  bias in estimated variance parameters.
+
 - getJointPrecision:
 
   whether to get the joint precision matrix. Passed to
   [`sdreport`](https://rdrr.io/pkg/TMB/man/sdreport.html).
+
+- profile:
+
+  Parameters to profile out of the likelihood (this subset will be
+  appended to random with Laplace approximation disabled).
+
+- beverton_holt_variation:
+
+  when supplying
+  [`beverton_holt`](https://james-thorson-noaa.github.io/phylosem/reference/beverton_holt.md)
+  to `within_tips`, whether to include variation among stocks within
+  species in phi
+
+- beverton_holt_form:
+
+  when supplying
+  [`beverton_holt`](https://james-thorson-noaa.github.io/phylosem/reference/beverton_holt.md)
+  to `within_tips`, whether phi represents maximum lifetime or maximum
+  annual excess replacement
+
+- data:
+
+  optional `data` that replaces `tmb_list$data`
+
+- parameters:
+
+  optional `parameters` that replaces `tmb_list$parameters`
+
+- random:
+
+  optional `random` that replaces `tmb_list$random`
+
+- map:
+
+  optional `map` that replaces `tmb_list$map`
 
 ## Value
 

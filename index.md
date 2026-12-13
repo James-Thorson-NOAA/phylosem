@@ -1,6 +1,12 @@
-# NOAA Enterprise GitHub disclaimer
+# phylosem
 
-## Phylogenetic structural equation models
+[![Documentation](https://img.shields.io/badge/docs-phylosem-orange.svg?colorB=E91E63)](https://james-thorson-noaa.github.io/phylosem/)
+[![Documentation](https://img.shields.io/badge/docs-phylosem@dev-orange.svg?colorB=E91E63)](https://james-thorson-noaa.github.io/phylosem/dev/)
+[![](https://www.r-pkg.org/badges/version/phylosem)](https://cran.r-project.org/package=phylosem)
+[![](https://cranlogs.r-pkg.org/badges/phylosem)](https://cran.r-project.org/package=phylosem)
+[![](https://cranlogs.r-pkg.org/badges/grand-total/phylosem)](https://cran.r-project.org/package=phylosem)
+[![Codecov test
+coverage](https://codecov.io/gh/James-Thorson-NOAA/phylosem/branch/remove-fit_tmb/graph/badge.svg)](https://app.codecov.io/gh/James-Thorson-NOAA/phylosem/tree/remove-fit_tmb)
 
 Package *phylosem* combines features from structural equation models
 (SEM), phylogenetic comparative methods (PCM), and generalized linear
@@ -30,6 +36,8 @@ uses standard packages for input/output formatting:
 
 Please see package vignettes for more details regarding syntax and
 features.
+
+# NOAA Enterprise GitHub disclaimer
 
 This repository is a scientific product and is not official
 communication of the National Oceanic and Atmospheric Administration, or

@@ -1,6 +1,12 @@
-# NOAA Enterprise GitHub disclaimer
+# phylosem
 
-## Phylogenetic structural equation models
+[![Documentation](https://img.shields.io/badge/docs-phylosem-orange.svg?colorB=E91E63)](https://james-thorson-noaa.github.io/phylosem/)
+[![Documentation](https://img.shields.io/badge/docs-phylosem@dev-orange.svg?colorB=E91E63)](https://james-thorson-noaa.github.io/phylosem/dev/)
+[![](https://www.r-pkg.org/badges/version/phylosem)](https://cran.r-project.org/package=phylosem)
+[![](https://cranlogs.r-pkg.org/badges/phylosem)](https://cran.r-project.org/package=phylosem)
+[![](https://cranlogs.r-pkg.org/badges/grand-total/phylosem)](https://cran.r-project.org/package=phylosem)
+[![Codecov test
+coverage](https://codecov.io/gh/James-Thorson-NOAA/phylosem/branch/remove-fit_tmb/graph/badge.svg)](https://app.codecov.io/gh/James-Thorson-NOAA/phylosem/tree/remove-fit_tmb)
 
 Package *phylosem* combines features from structural equation models
 (SEM), phylogenetic comparative methods (PCM), and generalized linear
@@ -31,6 +37,8 @@ uses standard packages for input/output formatting:
 Please see package vignettes for more details regarding syntax and
 features.
 
+# NOAA Enterprise GitHub disclaimer
+
 This repository is a scientific product and is not official
 communication of the National Oceanic and Atmospheric Administration, or
 the United States Department of Commerce. All NOAA GitHub project code
@@ -47,56 +55,102 @@ commercial product or activity by DOC or the United States Government.
 
 # Package index
 
-## All functions
+## Specification and fitting
 
-- [`Mlifehist_ver1_0`](https://james-thorson-noaa.github.io/phylosem/reference/Mlifehist_ver1_0.md)
-  : Fisheries natural mortality example
-- [`as_fitted_DAG()`](https://james-thorson-noaa.github.io/phylosem/reference/as_fitted_DAG.md)
-  : Convert phylosem to phylopath output
-- [`as_phylo4d()`](https://james-thorson-noaa.github.io/phylosem/reference/as_phylo4d.md)
-  : Convert phylosem to phylo4d
-- [`as_sem()`](https://james-thorson-noaa.github.io/phylosem/reference/as_sem.md)
-  : Convert phylosem to sem output
-- [`average()`](https://james-thorson-noaa.github.io/phylosem/reference/average.md)
-  : Choose model
-- [`average(`*`<compare_phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/average.compare_phylosem.md)
-  : Choose model
-- [`best()`](https://james-thorson-noaa.github.io/phylosem/reference/best.md)
-  : Extract best fitted model
-- [`best(`*`<compare_phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/best.compare_phylosem.md)
-  : Extract best fitted model
-- [`choice()`](https://james-thorson-noaa.github.io/phylosem/reference/choice.md)
-  : Choose model
-- [`choice(`*`<compare_phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/choice.compare_phylosem.md)
-  : Choose model
-- [`coef(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/coef.phylosem.md)
-  : Extract path coefficients
-- [`compare_phylosem()`](https://james-thorson-noaa.github.io/phylosem/reference/compare_phylosem.md)
-  : Compare phylogenetic structural equation models
-- [`list_parameters()`](https://james-thorson-noaa.github.io/phylosem/reference/list_parameters.md)
-  : List fixed and random effects
-- [`parse_path()`](https://james-thorson-noaa.github.io/phylosem/reference/parse_path.md)
-  : Parse path
+Core tools for model fitting and diagnostics.
+
 - [`phylosem()`](https://james-thorson-noaa.github.io/phylosem/reference/phylosem.md)
   : Fit phylogenetic structural equation model
 - [`phylosem_control()`](https://james-thorson-noaa.github.io/phylosem/reference/phylosem_control.md)
   : Detailed control for phylosem structure
-- [`print(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/print.phylosem.md)
-  : Print parameter estimates and standard errors.
+- [`beverton_holt()`](https://james-thorson-noaa.github.io/phylosem/reference/beverton_holt.md)
+  : Organize stock-recruit time series
+- [`linear()`](https://james-thorson-noaa.github.io/phylosem/reference/linear.md)
+  : Linear model experiments
+
+## Families
+
+Additional families beyond the standard R families.
+
+- [`fixed()`](https://james-thorson-noaa.github.io/phylosem/reference/fixed.md)
+  : Family for data that are known without error
+- [`categorical()`](https://james-thorson-noaa.github.io/phylosem/reference/categorical.md)
+  : Family for categorical data
+
+## Interpret output
+
+Tools for interpreting output.
+
 - [`summary(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/summary.phylosem.md)
   : summarize phylosem
+- [`plot(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/plot.phylosem.md)
+  : Plot phylosem
+- [`predict(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/predict.phylosem.md)
+  : predict phylosem
+- [`plot(`*`<predict_phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/plot.predict_phylosem.md)
+  : plot predictions from phylosem
 - [`vcov(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/vcov.phylosem.md)
   : Extract Variance-Covariance Matrix
+- [`print(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/print.phylosem.md)
+  : Print parameter estimates and standard errors.
+- [`coef(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/coef.phylosem.md)
+  : Extract path coefficients
+- [`as_fitted_DAG()`](https://james-thorson-noaa.github.io/phylosem/reference/as_fitted_DAG.md)
+  : Convert phylosem to phylopath output
+- [`as_phylo4d()`](https://james-thorson-noaa.github.io/phylosem/reference/as_phylo4d.md)
+  : Convert phylosem to phylo4d
+- [`logLik(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/logLik.phylosem.md)
+  : Extract the (marginal) log-likelihood of a phylosem model
+- [`total_effect()`](https://james-thorson-noaa.github.io/phylosem/reference/total_effect.md)
+  : Calculate total effects
+
+## Model comparison
+
+Tools for selecting and comparing models (based on phylopath)
+
+- [`average()`](https://james-thorson-noaa.github.io/phylosem/reference/average.md)
+  : Choose model
+- [`choice()`](https://james-thorson-noaa.github.io/phylosem/reference/choice.md)
+  : Choose model
+- [`best()`](https://james-thorson-noaa.github.io/phylosem/reference/best.md)
+  : Extract best fitted model
+- [`compare_phylosem()`](https://james-thorson-noaa.github.io/phylosem/reference/compare_phylosem.md)
+  : Compare phylogenetic structural equation models
+- [`best(`*`<compare_phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/best.compare_phylosem.md)
+  : Extract best fitted model
+- [`average(`*`<compare_phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/average.compare_phylosem.md)
+  : Choose model
+- [`choice(`*`<compare_phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/reference/choice.compare_phylosem.md)
+  : Choose model
+
+## Data sets
+
+Data sets used for illustration and testing.
+
+- [`Mlifehist_ver1_0`](https://james-thorson-noaa.github.io/phylosem/reference/Mlifehist_ver1_0.md)
+  : Fisheries natural mortality example
+- [`gislason_2010`](https://james-thorson-noaa.github.io/phylosem/reference/gislason_2010.md)
+  : Fisheries natural mortality at length example
+- [`fishtree_phylo`](https://james-thorson-noaa.github.io/phylosem/reference/fishtree_phylo.md)
+  : Phylogenetic tree for fishes
+- [`leaf_traits`](https://james-thorson-noaa.github.io/phylosem/reference/leaf_traits.md)
+  : Leaf traits
+- [`stock_recruit`](https://james-thorson-noaa.github.io/phylosem/reference/stock_recruit.md)
+  : Stock recruit data
 
 # Articles
 
-### All vignettes
+### Articles
 
-- [Comparison with other
-  packages](https://james-thorson-noaa.github.io/phylosem/articles/comparison.md):
+- [phylosem model
+  description](https://james-thorson-noaa.github.io/phylosem/articles/model-description.md):
 - [Demonstration of selected
-  features](https://james-thorson-noaa.github.io/phylosem/articles/demonstration.md):
-- [Phylogenetic comparative methods in fisheries
-  science](https://james-thorson-noaa.github.io/phylosem/articles/fisheries.md):
+  features](https://james-thorson-noaa.github.io/phylosem/articles/web_only/demonstration.md):
+- [Comparison with other
+  packages](https://james-thorson-noaa.github.io/phylosem/articles/web_only/comparison.md):
 - [Detailed comparison with
-  \`phylopath\`](https://james-thorson-noaa.github.io/phylosem/articles/phylopath.md):
+  \`phylopath\`](https://james-thorson-noaa.github.io/phylosem/articles/web_only/phylopath.md):
+- [Phylogenetic comparative methods in fisheries
+  science](https://james-thorson-noaa.github.io/phylosem/articles/web_only/fisheries.md):
+- [Nested regression in phylogenetic comparative
+  methods](https://james-thorson-noaa.github.io/phylosem/articles/web_only/nested.md):
