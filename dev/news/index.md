@@ -2,6 +2,8 @@
 
 ## phylosem 2.0.0
 
+CRAN release: 2026-12-12
+
 - Adding error check for factors in `data` (which are not supported)
 - Switching to a sparseMatrix construction and GMRF for the conditional
   distribution, to allow estimation with larger number (J\>\>10) of
