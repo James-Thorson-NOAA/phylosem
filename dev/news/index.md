@@ -1,5 +1,10 @@
 # Changelog
 
+## phylosem 2.0.0.9000
+
+- Add update.phylosem() function that works with family = fixed() or
+  gaussian()
+
 ## phylosem 2.0.0
 
 CRAN release: 2026-12-12

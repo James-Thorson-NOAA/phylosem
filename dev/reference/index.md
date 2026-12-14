@@ -26,12 +26,14 @@ Additional families beyond the standard R families.
 
 Tools for interpreting output.
 
+- [`predict(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/dev/reference/predict.phylosem.md)
+  : predict phylosem
+- [`update(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/dev/reference/update.phylosem.md)
+  : update predictions given new data
 - [`summary(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/dev/reference/summary.phylosem.md)
   : summarize phylosem
 - [`plot(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/dev/reference/plot.phylosem.md)
   : Plot phylosem
-- [`predict(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/dev/reference/predict.phylosem.md)
-  : predict phylosem
 - [`plot(`*`<predict_phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/dev/reference/plot.predict_phylosem.md)
   : plot predictions from phylosem
 - [`vcov(`*`<phylosem>`*`)`](https://james-thorson-noaa.github.io/phylosem/dev/reference/vcov.phylosem.md)
