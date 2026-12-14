@@ -42,7 +42,7 @@ Data = data.frame(x=x,y=y_normal)[]
 start_time = Sys.time()
 plm_bm = phylolm::phylolm(y ~ 1 + x, data=Data, phy=tree, model="BM" )
 Sys.time() - start_time
-#> Time difference of 0.004272938 secs
+#> Time difference of 0.00524044 secs
 knitr::kable(summary(plm_bm)$coefficients, digits=3)
 ```
 
@@ -60,7 +60,7 @@ psem_bm = phylosem( sem = "x -> y, p",
           tree = tree,
           control = phylosem_control(quiet = TRUE) )
 Sys.time() - start_time
-#> Time difference of 0.1185548 secs
+#> Time difference of 0.1305349 secs
 knitr::kable(summary(psem_bm)$coefficients, digits=3)
 ```
 
@@ -79,7 +79,7 @@ knitr::kable(summary(psem_bm)$coefficients, digits=3)
 start_time = Sys.time()
 plm_ou = phylolm::phylolm(y ~ 1 + x, data=Data, phy=tree, model="OUrandomRoot" )
 Sys.time() - start_time
-#> Time difference of 0.01303291 secs
+#> Time difference of 0.01296473 secs
 
 start_time = Sys.time()
 psem_ou = phylosem( sem = "x -> y, p",
@@ -88,7 +88,7 @@ psem_ou = phylosem( sem = "x -> y, p",
           estimate_ou = TRUE,
           control = phylosem_control(quiet = TRUE) )
 Sys.time() - start_time
-#> Time difference of 0.1960082 secs
+#> Time difference of 0.1933746 secs
 
 knitr::kable(summary(psem_ou)$coefficients, digits=3)
 ```
@@ -129,7 +129,7 @@ knitr::kable(c( "phylolm_alpha"=plm_ou$optpar,
 start_time = Sys.time()
 plm_lambda = phylolm::phylolm(y ~ 1 + x, data=Data, phy=tree, model="lambda" )
 Sys.time() - start_time
-#> Time difference of 0.02477527 secs
+#> Time difference of 0.0237062 secs
 
 start_time = Sys.time()
 psem_lambda = phylosem( sem = "x -> y, p",
@@ -138,7 +138,7 @@ psem_lambda = phylosem( sem = "x -> y, p",
           estimate_lambda = TRUE,
           control = phylosem_control(quiet = TRUE) )
 Sys.time() - start_time
-#> Time difference of 0.1217222 secs
+#> Time difference of 0.1218855 secs
 
 knitr::kable(summary(psem_lambda)$coefficients, digits=3)
 ```
@@ -179,7 +179,7 @@ knitr::kable(c( "phylolm_lambda"=plm_lambda$optpar,
 start_time = Sys.time()
 plm_kappa = phylolm::phylolm(y ~ 1 + x, data=Data, phy=tree, model="kappa", lower.bound = 0, upper.bound = 3 )
 Sys.time() - start_time
-#> Time difference of 0.006089211 secs
+#> Time difference of 0.006476641 secs
 
 start_time = Sys.time()
 psem_kappa = phylosem( sem = "x -> y, p",
@@ -188,7 +188,7 @@ psem_kappa = phylosem( sem = "x -> y, p",
           estimate_kappa = TRUE,
           control = phylosem_control(quiet = TRUE) )
 Sys.time() - start_time
-#> Time difference of 0.09650135 secs
+#> Time difference of 0.1021657 secs
 
 knitr::kable(summary(psem_kappa)$coefficients, digits=3)
 ```
@@ -481,7 +481,7 @@ result <- est_DAG( DAG = dag,
                     model = "BM",
                     measurement_error = FALSE )
 Sys.time() - start_time
-#> Time difference of 0.009087801 secs
+#> Time difference of 0.01141477 secs
 plot(result)
 ```
 
@@ -503,7 +503,7 @@ psem = phylosem( sem = model,
           tree = rhino_tree,
           control = phylosem_control(quiet = TRUE) )
 Sys.time() - start_time
-#> Time difference of 0.243099 secs
+#> Time difference of 0.3149502 secs
 plot( as_fitted_DAG(psem) )
 #> Warning: Cannot determine which variables of this model are binary, so the scale of its coefficients is unknown.
 #>   Paths into a binary variable are log odds ratios, while paths into a continuous variable are standardized regression coefficients.
@@ -562,7 +562,7 @@ model <- specifyEquations(text=equations, exog.variances=TRUE, endog.variances=T
 start_time = Sys.time()
 Sem <- sem(model, data=Data)
 Sys.time() - start_time
-#> Time difference of 0.008562088 secs
+#> Time difference of 0.02268481 secs
 
 # Specify star phylogeny
 tree_null = TreeTools::StarTree(n_obs)
@@ -576,7 +576,7 @@ psem = phylosem( data = Data,
           tree = tree_null,
           control = phylosem_control(quiet = TRUE) )
 Sys.time() - start_time
-#> Time difference of 0.04440832 secs
+#> Time difference of 0.05719042 secs
 ```
 
 We then compare estimated values for standardized coefficients
@@ -637,7 +637,7 @@ pars <- phylopars( trait_data = cbind(species=rownames(Data),Data),
                   phylo_correlated = TRUE,
                   pheno_correlated = FALSE)
 Sys.time() - start_time
-#> Time difference of 0.07592559 secs
+#> Time difference of 0.1074591 secs
 
 # Display estimates for missing values
 knitr::kable(cbind( "Estimate"=pars$anc_recon["t1",], "Var"=pars$anc_var["t1",] ), digits=3)
@@ -662,7 +662,7 @@ psem = phylosem( data = Data,
                  covs = "BM, NL, DD, RS, LS",
                  control = phylosem_control(quiet = TRUE) )
 Sys.time() - start_time
-#> Time difference of 0.5311468 secs
+#> Time difference of 0.566493 secs
 
 # Display estimates for missing values
 knitr::kable(cbind(
