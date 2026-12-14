@@ -295,6 +295,63 @@ function( x,
 #'   \code{family = fixed()}.  Any small value should give essentially identical results
 #' @param ... Not used
 #'
+#' @examples
+# Simulate data
+#' set.seed(123)
+#' tree = ape::rtree(100)
+#' tree$tip.label = paste0("tip_", seq_len(100))
+#' x1 = ape::rTraitCont(tree, sigma = 1)
+#' x2 = 0.5 * x1 + ape::rTraitCont(tree, sigma = 1)
+#'
+#' # Data removing tip_1
+#' obs = true = cbind(
+#'   y1 = c(x1,x1) + 0.5*rnorm(2*100),
+#'   y2 = c(x2,x2) + 0.5*rnorm(2*100)
+#' )
+#' obs[ (rownames(obs) %in% "tip_1"), ] = NA
+#'
+#' # model with correlation
+#' model = "
+#'   y1 -> y2, beta
+#' "
+#'
+#' # Fit with partial data
+#' psem = phylosem(
+#'   sem = model,
+#'   data = as.data.frame(obs),
+#'   data_labels = rownames(obs),
+#'   tree = tree,
+#'   family = list( y1 = gaussian(), y2 = gaussian() ),
+#'   control = phylosem_control(
+#'     getJointPrecision = TRUE
+#'   )
+#' )
+#'
+#' # Fit with full data for comparison
+#' psem_full = phylosem(
+#'   sem = model,
+#'   data = as.data.frame(true),
+#'   data_labels = rownames(true),
+#'   tree = tree,
+#'   family = list( y1 = gaussian(), y2 = gaussian() ),
+#'   control = phylosem_control(
+#'     getJointPrecision = TRUE
+#'   )
+#' )
+#'
+#' pred0 = predict(psem_full, taxon = "tip_1")
+#' pred1 = predict(psem, taxon = "tip_1")
+#'
+#' # Update partial fit with excluded data
+#' pred2 = update(
+#'   psem,
+#'   taxon = "tip_1",
+#'   newdata = as.data.frame(true[ (rownames(obs) %in% "tip_1"), ])
+#' )
+#'
+#' # Updated fit should be good approximation for full fit using those data
+#' cbind( full = pred0$est[,1], partial = pred1$est[,1], updated = pred2$est )
+#'
 #' @method update phylosem
 #' @export
 update.phylosem <-
@@ -312,8 +369,8 @@ function( object,
 
   # Check for input errors
   assertDataFrame(newdata)
-  assertNames( names(newdata), identical.to = names(data) )
-  assertSubset( taxon, choices = c(tree$tip.label,tree$node.label) )
+  assertNames( names(newdata), identical.to = names(object$data) )
+  assertSubset( taxon, choices = c(object$tree$tip.label,object$tree$node.label) )
 
   #
   pred = predict( object = object, taxon = taxon )
