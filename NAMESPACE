@@ -82,8 +82,10 @@ importFrom(stats,
   plogis,
   pnorm,
   poisson,
+  predict,
   rnorm,
   rpois,
+  update,
   vcov
 )
 importFrom(viridisLite,viridis)

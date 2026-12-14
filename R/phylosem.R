@@ -70,7 +70,8 @@
 #'
 #' @importFrom stats AIC na.omit nlminb optimHess plogis pnorm rnorm
 #' @importFrom stats rpois gaussian poisson binomial Gamma coef dnorm pchisq
-#' @importFrom stats model.frame model.matrix model.response
+#' @importFrom stats model.frame model.matrix model.response predict
+#' @importFrom stats update
 #' @importFrom checkmate assertNumeric assertCharacter assertSubset assert_class
 #' @importFrom checkmate assertDataFrame assertList assertLogical assertClass
 #' @importFrom checkmate assertNames
