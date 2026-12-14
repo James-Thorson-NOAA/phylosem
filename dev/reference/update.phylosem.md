@@ -3,7 +3,8 @@
 Given new data for a single taxon, update the predicted traits using the
 predictive distribution and estimated measurement errors. Note that this
 feature is only implemented for
-[`gaussian()`](https://rdrr.io/r/stats/family.html) or code()
+[`gaussian()`](https://rdrr.io/r/stats/family.html) or
+[`family()`](https://rdrr.io/r/stats/family.html)
 
 ## Usage
 

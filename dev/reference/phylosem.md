@@ -191,15 +191,22 @@ achieve matching parameter estimates between phylosem and phylopath,
 standardize each variable to have a standard deviation of 1.0 prior to
 fitting with phylosem.
 
+Use
+[predict.phylosem](https://james-thorson-noaa.github.io/phylosem/dev/reference/predict.phylosem.md)
+to access predicted values (and predictive covariance), and use
+[update.phylosem](https://james-thorson-noaa.github.io/phylosem/dev/reference/update.phylosem.md)
+to update estimates given new data without refitting.
+
 ## References
 
 \*\*Introducing the package, its features, and comparison with other
 software (to cite when using phylosem):\*\*
 
-Thorson, J. T., & van der Bijl, W. (In press). phylosem: A fast and
-simple R package for phylogenetic inference and trait imputation using
+Thorson, J. T., & van der Bijl, W. (2023). phylosem: A fast and simple R
+package for phylogenetic inference and trait imputation using
 phylogenetic structural equation models. Journal of Evolutionary
-Biology. [doi:10.1111/jeb.14234](https://doi.org/10.1111/jeb.14234)
+Biology. 36(10): 1357-1364.
+[doi:10.1111/jeb.14234](https://doi.org/10.1111/jeb.14234)
 
 \*Statistical methods for phylogenetic structural equation models\*
 
