@@ -113,6 +113,9 @@ Note that parameters \code{logitlambda}, \code{lnkappa}, and \code{lnalpha} if e
 
 Also note that \pkg{phylopath} by default uses standardized coefficients.  To achieve matching parameter estimates between
      \pkg{phylosem} and \pkg{phylopath}, standardize each variable to have a standard deviation of 1.0 prior to fitting with \pkg{phylosem}.
+
+Use \link[phylosem]{predict.phylosem} to access predicted values (and predictive covariance), and
+     use \link[phylosem]{update.phylosem} to update estimates given new data without refitting.
 }
 \examples{
 # Simulate a tree and traits
@@ -154,9 +157,9 @@ plot( my_fitted_DAG )
 **Introducing the package, its features, and comparison with other software
 (to cite when using phylosem):**
 
-Thorson, J. T., & van der Bijl, W. (In press). phylosem: A fast and simple
+Thorson, J. T., & van der Bijl, W. (2023). phylosem: A fast and simple
 R package for phylogenetic inference and trait imputation using phylogenetic
-structural equation models. Journal of Evolutionary Biology.
+structural equation models. Journal of Evolutionary Biology. 36(10): 1357-1364.
 \doi{10.1111/jeb.14234}
 
 *Statistical methods for phylogenetic structural equation models*

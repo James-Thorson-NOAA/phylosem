@@ -286,7 +286,7 @@ function( x,
 #' Given new data for a single taxon, update the predicted traits
 #' using the predictive distribution and estimated measurement errors.
 #' Note that this feature is only implemented for \code{gaussian()} or
-#' \link{code()}
+#' \code{family()}
 #'
 #' @param object output from \link{phylosem}
 #' @param taxon taxon name (matched against tree) to predict traits
