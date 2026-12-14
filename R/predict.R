@@ -331,7 +331,7 @@ function( object,
   Qpost = solve(V_jj)
   mupost = Qpost %*% mu_j
   # Loop through rows of data
-  for(zi in seq_along(Pz)){
+  for(zi in seq_len(nrow(newdata))){
     y_j = as.numeric(newdata[zi,])
     include_j = which(!is.na(y_j))
     # Projection from data to available data
