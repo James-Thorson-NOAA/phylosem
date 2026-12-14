@@ -1,3 +1,6 @@
+# phylosem 2.0.0.9000
+* Add update.phylosem() function that works with family = fixed() or gaussian()
+
 # phylosem 2.0.0
 * Adding error check for factors in `data` (which are not supported)
 * Switching to a sparseMatrix construction and GMRF for the conditional distribution,

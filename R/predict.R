@@ -167,9 +167,9 @@ function( x,
           data,
           data_labels,
           distance_threshold = 0,
-         tree,
-         plot_legend = TRUE,
-         legend_cex = 1,
+          tree,
+          plot_legend = TRUE,
+          legend_cex = 1,
           ... ){
 
   #
@@ -278,6 +278,83 @@ function( x,
       pch = 4
     )
   }
+}
+
+#' @title update predictions given new data
+#'
+#' @description
+#' Given new data for a single taxon, update the predicted traits
+#' using the predictive distribution and estimated measurement errors.
+#' Note that this feature is only implemented for \link{gaussian()} or
+#' \link{fixed()}
+#'
+#' @param object output from \link{phylosem}
+#' @param taxon taxon name (matched against tree) to predict traits
+#' @param newdata data frame of new data with same columns as original \code{data}
+#' @param tol tolerance used internally for calculations involving
+#'   \code{family = fixed()}.  Any small value should give essentially identical results
+#' @param ... Not used
+#'
+#' @method update phylosem
+#' @export
+update.phylosem <-
+function( object,
+          taxon,
+          newdata,
+          tol = sqrt(.Machine$double.eps),
+          ... ){
+
+  # Drop rows with no data
+  newdata = newdata[ rowSums(!is.na(newdata))>0, , drop = FALSE ]
+  if( !all(object$tmb_inputs$data$familycode_j %in% c(0,1)) ){
+    stop("update only designed for family = fixed() or gaussian()")
+  }
+
+  # Check for input errors
+  assertDataFrame(newdata)
+  assertNames( names(newdata), identical.to = names(data) )
+  assertSubset( taxon, choices = c(tree$tip.label,tree$node.label) )
+
+  #
+  pred = predict( object = object, taxon = taxon )
+  # Prior mean given model
+  mu_j = pred$est[,taxon]
+  # Prior variance given model
+  V_jj = pred$cov[,,taxon]
+  # Measurement variance given model
+  I_jj = diag(length(mu_j))
+  S_jj = tol * I_jj
+  which_rows = which( object$tmb_inputs$data$familycode_j == 1 )
+  S_jj[cbind(which_rows,which_rows)] = exp(2 * object$parhat$lnsigma_z)
+
+  # Start cumulative sum of prediction and precision
+  Qpost = solve(V_jj)
+  mupost = Qpost %*% mu_j
+  # Loop through rows of data
+  for(zi in seq_along(Pz)){
+    y_j = as.numeric(newdata[zi,])
+    include_j = which(!is.na(y_j))
+    # Projection from data to available data
+    Pz = I_jj[include_j,,drop=FALSE]
+    # Precision for available data
+    Qz = t(Pz) %*% solve(Pz %*% S_jj %*% t(Pz)) %*% Pz
+    # Cumulative sum of precision
+    Qpost = Qpost + Qz
+    # Cumulative sum of weighted predictions
+    mupost = mupost + Qz %*% ifelse( is.na(y_j), 0, y_j )
+  }
+  # Denominator for weighted sum of predictions
+  mupost = solve(Qpost) %*% mupost
+
+  # Back correct for tolerance
+  Vpost = solve(Qpost)
+  Vpost = ifelse( Vpost < tol, 0, Vpost )
+
+  out = list(
+    est = mupost[,1],
+    cov = Vpost
+  )
+  return(out)
 }
 
 

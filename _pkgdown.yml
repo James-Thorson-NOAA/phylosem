@@ -41,9 +41,10 @@ reference:
   desc: |
     Tools for interpreting output.
   contents:
+  - predict.phylosem
+  - update.phylosem
   - summary.phylosem
   - plot.phylosem
-  - predict.phylosem
   - plot.predict_phylosem
   - vcov.phylosem
   - print.phylosem
