@@ -20,6 +20,9 @@ mixed models (GLMM). By doing so, it incorporates a broad feature-set:
   to package *sem*
 - Applying ordination to multiple traits, similar to phylogenetic factor
   analysis in package *FishLife*
+- Estimated multi-level regression (where experimental data are used to
+  estimate one or more traits, and these estimates are then used in a
+  higher-level phylogenetic model) similar to *phyr*
 
 *phylosem* is specifically intended as a minimal implementation, and
 uses standard packages for input/output formatting:
