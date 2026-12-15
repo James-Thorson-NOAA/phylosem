@@ -322,7 +322,7 @@ function( sem,
   n_tip = Ntip(tree)
   vroot = n_tip + 1
   edge_ez = tree$edge  # parent, child
-  n_v = nrow(edge_ez) + 1
+  n_v = Ntip(tree) + Nnode(tree)
   length_e = tree$edge.length
   height_v = node.depth.edgelength(tree)
   if(n_v != length(height_v)) stop("Check for problems: n_v != length(height_v)")
@@ -475,10 +475,10 @@ function( sem,
         INDEX = factor( data_list$v_i + 1, levels = seq_len(n_v) ),
         FUN = mean,
         na.rm = TRUE
-      )
+      )    # is.na(mean(numeric())) = TRUE
       # Inject into parameters and map
       parameters$x_vj[,j] =  ifelse( is.na(y_v), parameters$x_vj[,j], y_v )
-      map$x_vj[,j] = ifelse( is.na(y_v), map$x_vj[v_i,j], NA )
+      map$x_vj[,j] = ifelse( is.na(y_v), map$x_vj[,j], NA )
     }
   }
   if( estimate_ou==FALSE ){
