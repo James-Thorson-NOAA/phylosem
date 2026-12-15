@@ -322,10 +322,12 @@ function( sem,
   n_tip = Ntip(tree)
   vroot = n_tip + 1
   edge_ez = tree$edge  # parent, child
+  n_v = nrow(edge_ez) + 1
   length_e = tree$edge.length
   height_v = node.depth.edgelength(tree)
+  if(n_v != length(height_v)) stop("Check for problems: n_v != length(height_v)")
   # seems like length_e + height_v should be equal in an ultrametric tree
-  if(vroot %in% edge_ez[,2]) stop("Check for problems")
+  if(vroot %in% edge_ez[,2]) stop("Check for problems:  vroot %in% edge_ez[,2]")
   if( estimate_lambda==FALSE ){
     if(any( length_e==0)) stop("if `estimate_lambda==FALSE`, `tree` cannot contains any edge with length of zero")
   }
@@ -438,7 +440,7 @@ function( sem,
     lnalpha = log(1),
     logitlambda = plogis(2),
     lnkappa = log(1),
-    x_vj = 0.1 * rmatrix( nrow=nrow(edge_ez)+1, ncol=ncol(data) ),
+    x_vj = 0.1 * rmatrix( nrow=n_v, ncol=ncol(data) ),
     xbar_j = rep(0,ncol(data))
   )
   # Build map
@@ -454,8 +456,28 @@ function( sem,
   for( j in 1:ncol(data)){
     if( data_list$familycode_j[j] == 0 ){
       # Fix random-effects for tips at their observed values
-      parameters$x_vj[v_i,j] = ifelse( is.na(data_list$y_ij[,j]), parameters$x_vj[v_i,j], data_list$y_ij[,j] )
-      map$x_vj[v_i,j] = ifelse( is.na(data_list$y_ij[,j]), map$x_vj[v_i,j], NA )
+      #parameters$x_vj[v_i,j] = ifelse( is.na(data_list$y_ij[,j]), parameters$x_vj[v_i,j], data_list$y_ij[,j] )
+      #map$x_vj[v_i,j] = ifelse( is.na(data_list$y_ij[,j]), map$x_vj[v_i,j], NA )
+      # FIXING BUG in 2.0.1
+      # Check for replicated measurements
+      nobs_v = tapply(
+        !is.na(data_list$y_ij[,j]),
+        INDEX = factor( data_list$v_i + 1, levels = seq_len(n_v) ),
+        FUN = sum
+      )
+      if( !all(nobs_v %in% c(0,1,NA)) ){
+        stop("Using family = fixed() for column ", j, ", but it has replicated measurements for at least one node")
+      }
+      # Extract measurement for each node
+      y_v = tapply(
+        data_list$y_ij[,j],
+        INDEX = factor( data_list$v_i + 1, levels = seq_len(n_v) ),
+        FUN = mean,
+        na.rm = TRUE
+      )
+      # Inject into parameters and map
+      parameters$x_vj[,j] =  ifelse( is.na(y_v), parameters$x_vj[,j], y_v )
+      map$x_vj[,j] = ifelse( is.na(y_v), map$x_vj[v_i,j], NA )
     }
   }
   if( estimate_ou==FALSE ){

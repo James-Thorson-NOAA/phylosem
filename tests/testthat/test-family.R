@@ -1,6 +1,40 @@
 
 context("Testing cross platform and R version compatibility")
 
+test_that("mixing family = fixed() and gaussian() works with repeated measures", {
+  skip_on_cran()
+
+  # Simulate a tree and traits
+  set.seed(123)
+  tree = ape::rtree(100)
+  tree$tip.label = paste0("tip_", seq_len(100))
+  x1 = ape::rTraitCont(tree, sigma = 1)
+  x2 = 0.5 * x1 + ape::rTraitCont(tree, sigma = 1)
+
+  obs = true = cbind(
+    y1 = c(NA*x1, x1),
+    y2 = c(x2, x2) + 0.5*rnorm(2*100)
+  )
+
+  model = "
+    y1 -> y2, beta
+  "
+  psem = phylosem(
+    sem = model,
+    data = as.data.frame(obs),
+    data_labels = rownames(obs),
+    tree = tree,
+    family = list( y1 = fixed(), y2 = gaussian() ),
+  )
+
+  #
+  expect_equal(
+    as.numeric(psem$opt$objective),
+    414.5497,
+    tol = 1e-3
+  )
+}
+
 test_that("phylosem Poisson-PCGLMM is working ", {
   skip_on_cran()
   Ntree = 100
