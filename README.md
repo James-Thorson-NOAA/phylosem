@@ -14,6 +14,7 @@ Package _phylosem_ combines features from structural equation models (SEM), phyl
 * Predicting missing trait values (and associated standard errors) similar to _Rphylopars_
 * Estimating tradeoffs including recursive (cyclic) dependencies similar to package _sem_
 * Applying ordination to multiple traits, similar to phylogenetic factor analysis in package _FishLife_
+* Estimated multi-level regression (where experimental data are used to estimate one or more traits, and these estimates are then used in a higher-level phylogenetic model) similar to _phyr_
 
 _phylosem_ is specifically intended as a minimal implementation, and uses standard packages for input/output formatting:
 
