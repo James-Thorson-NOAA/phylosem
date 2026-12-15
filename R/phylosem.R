@@ -320,9 +320,9 @@ function( sem,
 
   #
   n_tip = Ntip(tree)
+  n_v = n_tip + Nnode(tree)
   vroot = n_tip + 1
   edge_ez = tree$edge  # parent, child
-  n_v = Ntip(tree) + Nnode(tree)
   length_e = tree$edge.length
   height_v = node.depth.edgelength(tree)
   if(n_v != length(height_v)) stop("Check for problems: n_v != length(height_v)")
