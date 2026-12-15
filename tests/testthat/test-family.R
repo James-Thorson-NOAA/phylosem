@@ -33,7 +33,7 @@ test_that("mixing family = fixed() and gaussian() works with repeated measures",
     414.5497,
     tol = 1e-3
   )
-}
+})
 
 test_that("phylosem Poisson-PCGLMM is working ", {
   skip_on_cran()

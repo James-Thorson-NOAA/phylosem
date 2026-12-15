@@ -465,6 +465,7 @@ function( sem,
         INDEX = factor( data_list$v_i + 1, levels = seq_len(n_v) ),
         FUN = sum
       )
+      # Informative error if repeated measurements exist
       if( !all(nobs_v %in% c(0,1,NA)) ){
         stop("Using family = fixed() for column ", j, ", but it has replicated measurements for at least one node")
       }
