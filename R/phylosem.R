@@ -78,7 +78,7 @@
 #' @importFrom checkmate assertNumeric assertCharacter assertSubset assert_class
 #' @importFrom checkmate assertDataFrame assertList assertLogical assertClass
 #' @importFrom checkmate assertNames
-#' @importFrom ape Ntip node.depth.edgelength rtree reorder.phylo rTraitCont
+#' @importFrom ape Ntip node.depth.edgelength rtree reorder.phylo rTraitCont Nnode
 #' @importFrom TMB compile dynlib MakeADFun sdreport
 #' @importFrom methods is
 #' @importFrom Matrix sparseMatrix solve Cholesky crossprod

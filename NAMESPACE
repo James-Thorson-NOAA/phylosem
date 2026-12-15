@@ -39,6 +39,7 @@ importFrom(TMB,
   sdreport
 )
 importFrom(ape,
+  Nnode,
   Ntip,
   node.depth.edgelength,
   rTraitCont,
