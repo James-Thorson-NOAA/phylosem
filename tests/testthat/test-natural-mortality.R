@@ -26,7 +26,7 @@ test_that("phylosem example is working ", {
   tree = ape::keep.tip( fishtree_phylo, tip = species_to_use )
 
   # Drop trait-data not in phylogeny
-  rows_to_use = which( data_labels %in% species_to_use )
+  rows_to_use = match( species_to_use, data_labels )
   Data = Data[rows_to_use,]
   data_labels = data_labels[rows_to_use]
 
@@ -39,9 +39,9 @@ test_that("phylosem example is working ", {
 
   # Grid-search model selection using AIC for transformations
   Grid = expand.grid(
-    OU = c(FALSE,TRUE),
-    lambda = c(FALSE,TRUE),
-    kappa = c(FALSE,TRUE)
+    OU = c(FALSE, TRUE),
+    lambda = c(FALSE, TRUE),
+    kappa = c(FALSE, TRUE)
   )
   psem_grid = NULL
   for( i in 1:nrow(Grid)){
@@ -55,7 +55,8 @@ test_that("phylosem example is working ", {
       estimate_kappa = Grid[i,'kappa'],
       control = phylosem_control(
         quiet = TRUE,
-        getsd = FALSE
+        getsd = FALSE,
+        newton_loops = 0
       )
     )
   }

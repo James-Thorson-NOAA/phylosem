@@ -1,6 +1,6 @@
 
 library(devtools)
-setwd( R'(C:\Users\James.Thorson\Desktop\Git\phylosem)' )
+setwd( R'(C:\Users\jtuth\Documents\GitHub\phylosem)' )
 
 # Compile
 if( FALSE ){

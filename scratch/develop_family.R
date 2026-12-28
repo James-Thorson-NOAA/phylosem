@@ -6,6 +6,56 @@ pak::local_install(R'(C:\Users\jtuth\Documents\GitHub\phylosem)')
 
 library(phylosem)
 
+###################
+# Mix gaussian() and fixed()
+###################
+
+# Simulate a tree and traits
+set.seed(123)
+tree = ape::rtree(100)
+tree$tip.label = paste0("tip_", seq_len(100))
+x1 = ape::rTraitCont(tree, sigma = 1)
+x2 = 0.5 * x1 + ape::rTraitCont(tree, sigma = 1)
+
+obs = true = cbind(
+  #y1 = c(x1, rep(NA_real_, length(x1))),
+  #y2 = c(x2,x2) + 0.5*rnorm(2*100)
+  y1 = c(x1, NA*x1),
+  y2 = c(x2,x2) + 0.5*rnorm(2*100)
+)
+#obs[ (rownames(obs) %in% "tip_1"), ] = NA
+
+model = "
+  y1 -> y2, beta
+"
+psem = phylosem(
+  sem = model,
+  data = as.data.frame(obs),
+  #data_labels = rep(names(x1),2),
+  #data_labels = rep(names(x1),1),
+  data_labels = rownames(obs),
+  tree = tree,
+  family = list( y1 = fixed(), y2 = gaussian() ),
+  control = phylosem_control(
+    #random = c("x_vj"),
+    run_model = TRUE
+  )
+)
+psem$obj$fn(psem$obj$par)
+
+# Parameters
+head(psem$parhat$x_vj[psem$tmb_inputs$data$v_i+1,])
+
+# Compare mapping
+psem$tmb_inputs$parameters$x_vj
+
+#
+psem$tmb_inputs$map$x_vj
+
+#####################
+# BASIC example
+#####################
+
 # Settings
 Ntree = 100
 sd_x = 0.3

@@ -68,12 +68,17 @@
 #' Also note that \pkg{phylopath} by default uses standardized coefficients.  To achieve matching parameter estimates between
 #'      \pkg{phylosem} and \pkg{phylopath}, standardize each variable to have a standard deviation of 1.0 prior to fitting with \pkg{phylosem}.
 #'
+#' Use \link[phylosem]{predict.phylosem} to access predicted values (and predictive covariance), and
+#'      use \link[phylosem]{update.phylosem} to update estimates given new data without refitting.
+#'
 #' @importFrom stats AIC na.omit nlminb optimHess plogis pnorm rnorm
 #' @importFrom stats rpois gaussian poisson binomial Gamma coef dnorm pchisq
-#' @importFrom stats model.frame model.matrix model.response
+#' @importFrom stats model.frame model.matrix model.response predict
+#' @importFrom stats update
 #' @importFrom checkmate assertNumeric assertCharacter assertSubset assert_class
 #' @importFrom checkmate assertDataFrame assertList assertLogical assertClass
-#' @importFrom ape Ntip node.depth.edgelength rtree reorder.phylo rTraitCont
+#' @importFrom checkmate assertNames
+#' @importFrom ape Ntip node.depth.edgelength rtree reorder.phylo rTraitCont Nnode
 #' @importFrom TMB compile dynlib MakeADFun sdreport
 #' @importFrom methods is
 #' @importFrom Matrix sparseMatrix solve Cholesky crossprod
@@ -98,9 +103,9 @@
 #' **Introducing the package, its features, and comparison with other software
 #' (to cite when using phylosem):**
 #'
-#' Thorson, J. T., & van der Bijl, W. (In press). phylosem: A fast and simple
+#' Thorson, J. T., & van der Bijl, W. (2023). phylosem: A fast and simple
 #' R package for phylogenetic inference and trait imputation using phylogenetic
-#' structural equation models. Journal of Evolutionary Biology.
+#' structural equation models. Journal of Evolutionary Biology. 36(10): 1357-1364.
 #' \doi{10.1111/jeb.14234}
 #'
 #' *Statistical methods for phylogenetic structural equation models*
@@ -315,12 +320,14 @@ function( sem,
 
   #
   n_tip = Ntip(tree)
+  n_v = n_tip + Nnode(tree)
   vroot = n_tip + 1
   edge_ez = tree$edge  # parent, child
   length_e = tree$edge.length
   height_v = node.depth.edgelength(tree)
+  if(n_v != length(height_v)) stop("Check for problems: n_v != length(height_v)")
   # seems like length_e + height_v should be equal in an ultrametric tree
-  if(vroot %in% edge_ez[,2]) stop("Check for problems")
+  if(vroot %in% edge_ez[,2]) stop("Check for problems:  vroot %in% edge_ez[,2]")
   if( estimate_lambda==FALSE ){
     if(any( length_e==0)) stop("if `estimate_lambda==FALSE`, `tree` cannot contains any edge with length of zero")
   }
@@ -433,7 +440,7 @@ function( sem,
     lnalpha = log(1),
     logitlambda = plogis(2),
     lnkappa = log(1),
-    x_vj = 0.1 * rmatrix( nrow=nrow(edge_ez)+1, ncol=ncol(data) ),
+    x_vj = 0.1 * rmatrix( nrow=n_v, ncol=ncol(data) ),
     xbar_j = rep(0,ncol(data))
   )
   # Build map
@@ -449,8 +456,29 @@ function( sem,
   for( j in 1:ncol(data)){
     if( data_list$familycode_j[j] == 0 ){
       # Fix random-effects for tips at their observed values
-      parameters$x_vj[v_i,j] = ifelse( is.na(data_list$y_ij[,j]), parameters$x_vj[v_i,j], data_list$y_ij[,j] )
-      map$x_vj[v_i,j] = ifelse( is.na(data_list$y_ij[,j]), map$x_vj[v_i,j], NA )
+      #parameters$x_vj[v_i,j] = ifelse( is.na(data_list$y_ij[,j]), parameters$x_vj[v_i,j], data_list$y_ij[,j] )
+      #map$x_vj[v_i,j] = ifelse( is.na(data_list$y_ij[,j]), map$x_vj[v_i,j], NA )
+      # FIXING BUG in 2.0.1
+      # Check for replicated measurements
+      nobs_v = tapply(
+        !is.na(data_list$y_ij[,j]),
+        INDEX = factor( data_list$v_i + 1, levels = seq_len(n_v) ),
+        FUN = sum
+      )
+      # Informative error if repeated measurements exist
+      if( !all(nobs_v %in% c(0,1,NA)) ){
+        stop("Using family = fixed() for column ", j, ", but it has replicated measurements for at least one node")
+      }
+      # Extract measurement for each node
+      y_v = tapply(
+        data_list$y_ij[,j],
+        INDEX = factor( data_list$v_i + 1, levels = seq_len(n_v) ),
+        FUN = mean,
+        na.rm = TRUE
+      )    # is.na(mean(numeric())) = TRUE
+      # Inject into parameters and map
+      parameters$x_vj[,j] =  ifelse( is.na(y_v), parameters$x_vj[,j], y_v )
+      map$x_vj[,j] = ifelse( is.na(y_v), map$x_vj[,j], NA )
     }
   }
   if( estimate_ou==FALSE ){

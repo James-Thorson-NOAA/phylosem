@@ -1,3 +1,8 @@
+# phylosem 2.0.1
+* Add update.phylosem() function that works with family = fixed() or gaussian()
+* FIX BUG that occurred when using family = fixed() with multiple rows corresponding to a given taxon, i.e., 
+  when having other traits with family != fixed()
+
 # phylosem 2.0.0
 * Adding error check for factors in `data` (which are not supported)
 * Switching to a sparseMatrix construction and GMRF for the conditional distribution,
