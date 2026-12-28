@@ -1,4 +1,4 @@
-# phylosem 2.0.0.9000
+# phylosem 2.0.1
 * Add update.phylosem() function that works with family = fixed() or gaussian()
 * FIX BUG that occurred when using family = fixed() with multiple rows corresponding to a given taxon, i.e., 
   when having other traits with family != fixed()
