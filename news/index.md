@@ -1,6 +1,6 @@
 # Changelog
 
-## phylosem 2.0.0.9000
+## phylosem 2.0.1
 
 - Add update.phylosem() function that works with family = fixed() or
   gaussian()
