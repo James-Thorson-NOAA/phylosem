@@ -296,7 +296,7 @@ function( x,
 #' @param ... Not used
 #'
 #' @examples
-# Simulate data
+#' # Simulate data
 #' set.seed(123)
 #' tree = ape::rtree(100)
 #' tree$tip.label = paste0("tip_", seq_len(100))

@@ -25,6 +25,7 @@ Note that this feature is only implemented for \code{gaussian()} or
 \code{family()}
 }
 \examples{
+# Simulate data
 set.seed(123)
 tree = ape::rtree(100)
 tree$tip.label = paste0("tip_", seq_len(100))
